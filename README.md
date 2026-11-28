@@ -4,6 +4,12 @@ PetCare es una aplicación web académica para organizar el cuidado de las masco
 El recorrido principal es sencillo: crear una cuenta, registrar una mascota,
 consultar un servicio, escoger una franja y revisar o cancelar la solicitud.
 
+## Accesos principales
+
+- [Aplicación funcional de PetCare](https://petcare.desarrolloplus.qzz.io/)
+- [Prototipo navegable en Figma](https://www.figma.com/proto/xW9hgPnPfyJYfWIxTgceb6/PetCare-%E2%80%94-Wireframes?node-id=1-104&p=f&t=siaqhkVdQb6ppfpl-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A35&show-proto-sidebar=1)
+- [Archivo editable y UI Kit en Figma](https://www.figma.com/design/xW9hgPnPfyJYfWIxTgceb6/PetCare-%E2%80%94-Wireframes?node-id=0-1&m=dev&t=HgUFuiMyQZgx0eLL-1)
+
 ## Arranque rápido
 
 Se necesita tener instalados Podman y `podman-compose`. El repositorio no instala
