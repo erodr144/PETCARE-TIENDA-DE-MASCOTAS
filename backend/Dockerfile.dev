@@ -1,0 +1,14 @@
+FROM docker.io/library/maven:3.9-eclipse-temurin-17
+
+WORKDIR /app
+
+COPY mvnw .
+COPY .mvn .mvn
+RUN chmod +x mvnw
+
+EXPOSE 8080
+
+COPY dev-entrypoint.sh /usr/local/bin/petcare-dev
+RUN chmod +x /usr/local/bin/petcare-dev
+
+ENTRYPOINT ["/usr/local/bin/petcare-dev"]

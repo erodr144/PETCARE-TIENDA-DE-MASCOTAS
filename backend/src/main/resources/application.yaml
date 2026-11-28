@@ -1,0 +1,23 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+
+  application:
+    name: petcare-backend
+
+  data:
+    jpa:
+      repositories:
+        # Evita bloquear el arranque validando todas las consultas JPQL de una vez.
+        # Cada repositorio se inicializa cuando la funcionalidad lo necesita.
+        bootstrap-mode: lazy
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${POSTGRES_DB:petcare}
+    username: ${POSTGRES_USER:petcare}
+    password: ${POSTGRES_PASSWORD:dev}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
