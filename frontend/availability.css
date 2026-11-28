@@ -1,0 +1,54 @@
+.availability-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.availability-heading h3,
+.availability-heading p {
+  margin-top: 0.2rem;
+  margin-bottom: 0;
+}
+
+.availability-count {
+  border-radius: 999px;
+  background: #d9efeb;
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.4rem 0.7rem;
+  white-space: nowrap;
+}
+
+.slot {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 150px;
+  gap: 0.1rem;
+  text-align: left;
+}
+
+.slot span {
+  font-size: 0.95rem;
+}
+
+.slot small {
+  color: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.slot:hover,
+.slot.selected {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 0 3px #134e4a26;
+}
+
+.slot:focus-visible {
+  outline: 3px solid #e07a5f;
+  outline-offset: 2px;
+}
