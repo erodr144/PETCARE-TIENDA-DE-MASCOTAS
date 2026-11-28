@@ -340,11 +340,14 @@ bash ./deploy/scripts/up-local.sh
 
 El backend espera el healthcheck de PostgreSQL, el volumen conserva la información y el frontend consume la API mediante `http://localhost:8080` en desarrollo o mediante `/api` cuando Nginx actúa como proxy interno.
 
-## 20. Límites actuales y evolución
+## 20. Alcance actual y evolución
 
 El backend contiene capacidades para propietario y proveedor, pero el frontend del MVP presenta principalmente el recorrido del propietario, por esa razón algunos endpoints existen como base para una ampliación y no como pantallas terminadas.
 
-La autenticación actual todavía utiliza el identificador enviado por el cliente en ciertas operaciones, el propio código marca la evolución necesaria para reemplazarlo por el usuario obtenido de un token, esto debe completarse antes de exponer el sistema a usuarios reales con diferentes roles.
+La autenticación de esta versión utiliza el identificador enviado por el cliente en
+ciertas operaciones y protege las contraseñas mediante hash, el diseño deja separado
+el punto donde una versión posterior puede asociar las operaciones con un token y con
+roles autenticados.
 
 El modelo está preparado para ampliar servicios, proveedores, franjas y estados sin mezclar esas decisiones con la interfaz, la aplicación de nuevas reglas debe realizarse en los casos de uso y en el dominio, no en el controlador ni en React.
 

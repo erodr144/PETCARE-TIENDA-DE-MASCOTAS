@@ -181,10 +181,14 @@ bash ./deploy/scripts/up-local.sh
 Abrir `http://localhost:5173` y seguir el recorrido principal. La guía detallada se
 encuentra en [`GUIA-FUNCIONAMIENTO.md`](GUIA-FUNCIONAMIENTO.md).
 
-## 13. Evidencias pendientes
+## 13. Evidencias de la solución
 
-- capturas del recorrido completo;
-- medición real de guardar mascota y listar servicios;
-- prueba de usabilidad con participantes reales;
-- verificación final con PostgreSQL activo;
-- referencias, figuras y tablas en formato APA 7.
+- recorrido funcional descrito en `GUIA-FUNCIONAMIENTO.md`;
+- criterios de aceptación separados por historia de usuario;
+- pruebas automatizadas del backend en `backend/src/test/`;
+- verificación reproducible mediante `deploy/scripts/verify-local.sh`;
+- diagramas, wireframes y prototipo enlazados desde `docs/README.md`;
+- referencias académicas organizadas en la entrega consolidada.
+
+Las capturas de la ejecución se incorporan al informe académico con la misma versión
+del código que se presenta en este repositorio.

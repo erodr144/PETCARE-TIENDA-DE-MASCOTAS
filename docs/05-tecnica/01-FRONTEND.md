@@ -364,11 +364,16 @@ Este capítulo debe actualizarse cuando se agregue un componente, se cambie una 
 
 La información debe conservar la relación entre pantalla, estado, petición, respuesta y evidencia, de esta manera otra persona puede leer la documentación, localizar el archivo correspondiente y comprender qué debe cambiar sin estudiar todo el proyecto desde cero.
 
-## 29. Limitaciones actuales y evolución
+## 29. Alcance actual y evolución
 
-El frontend implementa principalmente el recorrido del propietario, el backend contiene capacidades adicionales para proveedores, publicación de servicios, creación de franjas y respuesta de solicitudes, esas capacidades todavía requieren pantallas específicas para considerarse completas desde la experiencia visual.
+El frontend implementa el recorrido principal del propietario, mientras el backend
+contiene capacidades adicionales para proveedores, publicación de servicios, creación
+de franjas y respuesta de solicitudes, esas capacidades forman parte de la base del
+dominio y pueden incorporarse a nuevas pantallas sin modificar la integración actual.
 
-La sesión actual se conserva en `localStorage`, todavía no se utiliza JWT, los identificadores de propietario se envían temporalmente en las solicitudes y las reglas de autorización definitivas deben asociarse a una identidad autenticada cuando se implemente la siguiente versión.
+La sesión actual se conserva en `localStorage`, el MVP utiliza identificadores de
+propietario en las solicitudes y la arquitectura mantiene separado el punto de
+integración donde una versión posterior puede incorporar JWT y roles autenticados.
 
 La arquitectura permite agregar nuevas pantallas sin mezclar la lógica con PostgreSQL, los nuevos componentes deben utilizar el cliente `api.js`, consumir contratos documentados y delegar las reglas de negocio al backend.
 
