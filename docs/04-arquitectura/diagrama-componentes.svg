@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <style>
+    .title{font:700 28px Arial;fill:#17324d}.head{font:700 19px Arial;fill:#17324d}.text{font:15px Arial;fill:#24465f}.box{stroke:#245b87;stroke-width:3;rx:16}.arrow{stroke:#3679a8;stroke-width:3;marker-end:url(#arrow)}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 Z" fill="#3679a8"/></marker></defs>
+  <rect width="1200" height="720" fill="#f7fafc"/>
+  <text x="600" y="45" text-anchor="middle" class="title">Diagrama de componentes · PetCare</text>
+  <rect x="420" y="85" width="360" height="85" fill="#dceeff" class="box"/>
+  <text x="600" y="122" text-anchor="middle" class="head">Frontend React + Vite</text>
+  <text x="600" y="150" text-anchor="middle" class="text">Pantallas y consumo de la API</text>
+  <rect x="45" y="250" width="250" height="150" fill="#e8f4df" class="box"/>
+  <text x="170" y="292" text-anchor="middle" class="head">Entrada HTTP</text>
+  <text x="170" y="328" text-anchor="middle" class="text">Controladores REST</text>
+  <text x="170" y="356" text-anchor="middle" class="text">Validación de solicitudes</text>
+  <rect x="335" y="250" width="250" height="150" fill="#e8f4df" class="box"/>
+  <text x="460" y="292" text-anchor="middle" class="head">Aplicación</text>
+  <text x="460" y="328" text-anchor="middle" class="text">Casos de uso</text>
+  <text x="460" y="356" text-anchor="middle" class="text">Puertos de entrada y salida</text>
+  <rect x="625" y="250" width="250" height="150" fill="#e8f4df" class="box"/>
+  <text x="750" y="292" text-anchor="middle" class="head">Dominio</text>
+  <text x="750" y="328" text-anchor="middle" class="text">Entidades y value objects</text>
+  <text x="750" y="356" text-anchor="middle" class="text">Reglas del negocio</text>
+  <rect x="915" y="250" width="240" height="150" fill="#e8e3f7" class="box"/>
+  <text x="1035" y="292" text-anchor="middle" class="head">Persistencia</text>
+  <text x="1035" y="328" text-anchor="middle" class="text">Adaptadores JPA</text>
+  <text x="1035" y="356" text-anchor="middle" class="text">PostgreSQL</text>
+  <line x1="600" y1="170" x2="170" y2="250" class="arrow"/><line x1="600" y1="170" x2="460" y2="250" class="arrow"/>
+  <line x1="600" y1="170" x2="750" y2="250" class="arrow"/><line x1="600" y1="170" x2="1035" y2="250" class="arrow"/>
+  <line x1="296" y1="325" x2="335" y2="325" class="arrow"/><line x1="585" y1="325" x2="625" y2="325" class="arrow"/><line x1="875" y1="325" x2="915" y2="325" class="arrow"/>
+  <text x="600" y="520" text-anchor="middle" class="text">Las dependencias apuntan hacia el dominio y los adaptadores quedan en el borde.</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660">
+  <style>
+    .title{font:700 28px Arial;fill:#17324d}.head{font:700 20px Arial;fill:#17324d}.text{font:16px Arial;fill:#24465f}.box{stroke:#245b87;stroke-width:3;rx:18}.arrow{stroke:#3679a8;stroke-width:3;marker-end:url(#arrow)}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 Z" fill="#3679a8"/></marker></defs>
+  <rect width="1100" height="660" fill="#f7fafc"/>
+  <text x="550" y="45" text-anchor="middle" class="title">Diagrama de despliegue · PetCare</text>
+  <rect x="55" y="190" width="235" height="145" fill="#dceeff" class="box"/>
+  <text x="172" y="235" text-anchor="middle" class="head">Usuario</text>
+  <text x="172" y="272" text-anchor="middle" class="text">Navegador web</text>
+  <text x="172" y="302" text-anchor="middle" class="text">HTTPS</text>
+  <rect x="370" y="105" width="650" height="380" fill="#eef6f2" class="box"/>
+  <text x="695" y="145" text-anchor="middle" class="head">Despliegue interno · red PetCare</text>
+  <rect x="420" y="205" width="230" height="125" fill="#e4f4df" class="box"/>
+  <text x="535" y="248" text-anchor="middle" class="head">Frontend</text>
+  <text x="535" y="280" text-anchor="middle" class="text">React + Nginx</text>
+  <text x="535" y="306" text-anchor="middle" class="text">Puerto del dominio</text>
+  <rect x="720" y="205" width="190" height="125" fill="#e8e3f7" class="box"/>
+  <text x="815" y="248" text-anchor="middle" class="head">Backend API</text>
+  <text x="815" y="280" text-anchor="middle" class="text">Spring Boot</text>
+  <rect x="705" y="380" width="220" height="65" fill="#f7ead8" class="box"/>
+  <text x="815" y="420" text-anchor="middle" class="text">PostgreSQL + volumen</text>
+  <line x1="290" y1="260" x2="420" y2="260" class="arrow"/><text x="355" y="240" text-anchor="middle" class="text">HTTPS</text>
+  <line x1="650" y1="267" x2="720" y2="267" class="arrow"/><text x="685" y="245" text-anchor="middle" class="text">/api</text>
+  <line x1="815" y1="330" x2="815" y2="380" class="arrow"/><text x="865" y="365" text-anchor="middle" class="text">JPA</text>
+  <text x="550" y="560" text-anchor="middle" class="text">Los servicios de otros proyectos no comparten esta red ni este volumen.</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650">
+  <style>
+    .title{font:700 28px Arial;fill:#17324d}.head{font:700 20px Arial;fill:#17324d}.text{font:16px Arial;fill:#24465f}.box{stroke:#245b87;stroke-width:3;rx:18}.arrow{stroke:#3679a8;stroke-width:3;marker-end:url(#arrow)}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 Z" fill="#3679a8"/></marker></defs>
+  <rect width="1100" height="650" fill="#f7fafc"/>
+  <text x="550" y="45" text-anchor="middle" class="title">Diagrama de contenedores · PetCare</text>
+  <rect x="60" y="210" width="220" height="150" fill="#dceeff" class="box"/>
+  <text x="170" y="255" text-anchor="middle" class="head">Navegador</text>
+  <text x="170" y="292" text-anchor="middle" class="text">React y Vite</text>
+  <text x="170" y="322" text-anchor="middle" class="text">Puerto 5173</text>
+  <rect x="410" y="150" width="280" height="270" fill="#e4f4df" class="box"/>
+  <text x="550" y="205" text-anchor="middle" class="head">petcare-backend</text>
+  <text x="550" y="245" text-anchor="middle" class="text">Spring Boot</text>
+  <text x="550" y="275" text-anchor="middle" class="text">API REST · puerto 8080</text>
+  <text x="550" y="330" text-anchor="middle" class="text">Reglas del negocio</text>
+  <text x="550" y="360" text-anchor="middle" class="text">Clean Architecture</text>
+  <rect x="820" y="210" width="220" height="150" fill="#e8e3f7" class="box"/>
+  <text x="930" y="255" text-anchor="middle" class="head">petcare-db</text>
+  <text x="930" y="292" text-anchor="middle" class="text">PostgreSQL 17</text>
+  <text x="930" y="322" text-anchor="middle" class="text">Volumen persistente</text>
+  <line x1="280" y1="285" x2="410" y2="285" class="arrow"/><text x="345" y="265" text-anchor="middle" class="text">HTTP / JSON</text>
+  <line x1="690" y1="285" x2="820" y2="285" class="arrow"/><text x="755" y="265" text-anchor="middle" class="text">JPA / JDBC</text>
+  <rect x="275" y="510" width="550" height="70" fill="#ffffff" class="box"/>
+  <text x="550" y="553" text-anchor="middle" class="text">Red interna de Podman · petcare-domain-network</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <style>
+    .title{font:700 28px Arial;fill:#17324d}.label{font:700 20px Arial;fill:#17324d}.text{font:16px Arial;fill:#24465f}.box{stroke:#245b87;stroke-width:3;rx:18}.arrow{stroke:#3679a8;stroke-width:3;marker-end:url(#arrow)}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 Z" fill="#3679a8"/></marker></defs>
+  <rect width="1100" height="620" fill="#f7fafc"/>
+  <text x="550" y="48" text-anchor="middle" class="title">Diagrama de contexto · PetCare</text>
+  <rect x="55" y="205" width="260" height="150" fill="#dceeff" class="box"/>
+  <text x="185" y="250" text-anchor="middle" class="label">Propietario</text>
+  <text x="185" y="285" text-anchor="middle" class="text">Registra mascotas</text>
+  <text x="185" y="312" text-anchor="middle" class="text">consulta servicios</text>
+  <text x="185" y="339" text-anchor="middle" class="text">y gestiona solicitudes</text>
+  <rect x="420" y="160" width="260" height="240" fill="#e4f4df" class="box"/>
+  <text x="550" y="220" text-anchor="middle" class="label">PetCare</text>
+  <text x="550" y="255" text-anchor="middle" class="text">Aplicación web</text>
+  <text x="550" y="298" text-anchor="middle" class="text">Integra interfaz</text>
+  <text x="550" y="325" text-anchor="middle" class="text">reglas de negocio</text>
+  <text x="550" y="352" text-anchor="middle" class="text">y persistencia</text>
+  <rect x="785" y="205" width="260" height="150" fill="#e8e3f7" class="box"/>
+  <text x="915" y="250" text-anchor="middle" class="label">Base de datos</text>
+  <text x="915" y="285" text-anchor="middle" class="text">PostgreSQL</text>
+  <text x="915" y="320" text-anchor="middle" class="text">Datos del MVP</text>
+  <line x1="315" y1="280" x2="420" y2="280" class="arrow"/>
+  <text x="368" y="260" text-anchor="middle" class="text">HTTP / JSON</text>
+  <line x1="680" y1="280" x2="785" y2="280" class="arrow"/>
+  <text x="732" y="260" text-anchor="middle" class="text">JPA</text>
+  <text x="550" y="520" text-anchor="middle" class="text">El MVP se concentra en propietarios, mascotas, servicios, franjas y solicitudes.</text>
+</svg>

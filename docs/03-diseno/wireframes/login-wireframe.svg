@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1440" height="900" viewBox="0 0 1440 900">
+  <title>Wireframe de inicio de sesión — PetCare</title>
+  <desc>Wireframe editable de baja fidelidad para la pantalla de inicio de sesión de PetCare.</desc>
+
+  <rect width="1440" height="900" fill="#f2f2f2"/>
+  <rect x="60" y="60" width="1320" height="780" rx="12" fill="#ffffff" stroke="#222222" stroke-width="3"/>
+
+  <!-- Panel informativo -->
+  <rect x="60" y="60" width="510" height="780" rx="12" fill="#d9d9d9"/>
+  <rect x="60" y="60" width="510" height="780" rx="12" fill="none" stroke="#222222" stroke-width="3"/>
+  <circle cx="145" cy="150" r="34" fill="#bdbdbd" stroke="#222222" stroke-width="2"/>
+  <text x="145" y="158" text-anchor="middle" style="white-space:nowrap" font-family="Arial" font-size="20" fill="#222222">LOGO</text>
+  <text x="210" y="158" style="white-space:nowrap" font-family="Arial" font-size="24" font-weight="700" fill="#222222">PETCARE</text>
+
+  <text x="125" y="290" style="white-space:nowrap" font-family="Arial" font-size="44" font-weight="700" fill="#222222">El cuidado de</text>
+  <text x="125" y="350" style="white-space:nowrap" font-family="Arial" font-size="44" font-weight="700" fill="#222222">tu mascota,</text>
+  <text x="125" y="410" style="white-space:nowrap" font-family="Arial" font-size="44" font-weight="700" fill="#222222">en un solo</text>
+  <text x="125" y="470" style="white-space:nowrap" font-family="Arial" font-size="44" font-weight="700" fill="#222222">lugar.</text>
+  <line x1="125" y1="515" x2="440" y2="515" stroke="#777777" stroke-width="2"/>
+  <text x="125" y="555" style="white-space:nowrap" font-family="Arial" font-size="18" fill="#444444">Información clara, servicios y</text>
+  <text x="125" y="585" style="white-space:nowrap" font-family="Arial" font-size="18" fill="#444444">confirmaciones para tu mascota.</text>
+  <text x="125" y="780" style="white-space:nowrap" font-family="Arial" font-size="16" font-weight="700" fill="#444444">UNIVERSIDAD IBEROAMERICANA</text>
+
+  <!-- Panel del formulario -->
+  <rect x="570" y="60" width="810" height="780" rx="12" fill="#ffffff"/>
+  <text x="700" y="145" style="white-space:nowrap" font-family="Arial" font-size="18" fill="#666666">PETCARE / ACCESO</text>
+
+  <!-- Tabs -->
+  <rect x="700" y="185" width="550" height="64" rx="12" fill="#eeeeee" stroke="#b0b0b0" stroke-width="2"/>
+  <rect x="708" y="193" width="267" height="48" rx="9" fill="#555555"/>
+  <text x="841" y="224" text-anchor="middle" style="white-space:nowrap" font-family="Arial" font-size="18" font-weight="700" fill="#ffffff">Iniciar sesión</text>
+  <text x="1112" y="224" text-anchor="middle" style="white-space:nowrap" font-family="Arial" font-size="18" font-weight="700" fill="#555555">Crear cuenta</text>
+
+  <text x="700" y="335" style="white-space:nowrap" font-family="Arial" font-size="30" font-weight="700" fill="#222222">Bienvenido nuevamente</text>
+  <text x="700" y="375" style="white-space:nowrap" font-family="Arial" font-size="18" fill="#666666">Ingresa para gestionar tus servicios y mascotas.</text>
+
+  <!-- Campo correo -->
+  <text x="700" y="445" style="white-space:nowrap" font-family="Arial" font-size="17" font-weight="700" fill="#222222">Correo electrónico</text>
+  <rect x="700" y="462" width="550" height="58" rx="10" fill="#ffffff" stroke="#888888" stroke-width="2"/>
+  <text x="720" y="498" style="white-space:nowrap" font-family="Arial" font-size="17" fill="#999999">correo@ejemplo.com</text>
+
+  <!-- Campo contraseña -->
+  <text x="700" y="580" style="white-space:nowrap" font-family="Arial" font-size="17" font-weight="700" fill="#222222">Contraseña</text>
+  <rect x="700" y="597" width="550" height="58" rx="10" fill="#ffffff" stroke="#888888" stroke-width="2"/>
+  <text x="720" y="633" style="white-space:nowrap" font-family="Arial" font-size="17" fill="#999999">Ingresa tu contraseña</text>
+
+  <!-- Acción principal -->
+  <rect x="700" y="700" width="550" height="62" rx="10" fill="#555555"/>
+  <text x="975" y="739" text-anchor="middle" style="white-space:nowrap" font-family="Arial" font-size="19" font-weight="700" fill="#ffffff">Ingresar</text>
+
+  <!-- Anotaciones del wireframe -->
+  <text x="90" y="875" style="white-space:nowrap" font-family="Arial" font-size="15" fill="#555555">Wireframe 01 · Inicio de sesión · Vista escritorio 1440 px · PetCare</text>
+</svg>
