@@ -2,7 +2,7 @@ const localApi = window.localStorage.getItem('petcare_api_url');
 
 export const API_BASE = localApi ||
   ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-    ? 'http://localhost:8080'
+    ? 'http://localhost:8081'
     : '/api');
 
 export async function api(path, options = {}) {

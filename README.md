@@ -21,7 +21,7 @@ los tres servicios locales:
 | Servicio | Contenedor | Puerto |
 | --- | --- | --- |
 | Interfaz React y Vite | `petcare-frontend` | 5173 |
-| API Spring Boot | `petcare-backend` | 8080 |
+| API Spring Boot | `petcare-backend` | 8081 en el equipo, 8080 dentro del contenedor |
 | PostgreSQL | `petcare-db` | 5432 solo en localhost |
 
 Para detener el entorno:

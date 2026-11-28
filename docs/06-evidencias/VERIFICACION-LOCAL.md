@@ -11,7 +11,7 @@ publicar el sistema ni exponer credenciales.
 | --- | --- |
 | Ejecución | Podman Compose |
 | Frontend | `http://localhost:5173` |
-| Backend | `http://localhost:8080` |
+| Backend | `http://localhost:8081` |
 | Base de datos | PostgreSQL 17 dentro del entorno Compose |
 | Persistencia | Volúmenes locales de PostgreSQL, Maven y compilación del backend |
 | Datos | Registros de demostración generados por el backend en el entorno local |
@@ -118,7 +118,8 @@ Para consultar los registros de la aplicación se utilizan:
     podman logs --tail=100 petcare-frontend
 
 Si el frontend no carga, se revisa primero que `petcare-frontend` publique el puerto
-5173 y que el backend publique el puerto 8080. Si el backend no inicia, se revisa la
+5173 y que el backend publique el puerto 8081. Dentro de la red Compose el servicio
+mantiene el puerto interno 8080. Si el backend no inicia, se revisa la
 salud de `petcare-db` y las variables de conexión definidas en `.env`.
 
 ## 9. Evidencias visuales

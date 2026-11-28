@@ -13,7 +13,7 @@ El archivo `compose.yaml` de la raíz define los siguientes servicios:
 | Servicio | Contenedor | Puerto local | Responsabilidad |
 | --- | --- | --- | --- |
 | PostgreSQL | `petcare-db` | `127.0.0.1:5432` | Persistencia de propietarios, mascotas, servicios y solicitudes |
-| Backend | `petcare-backend` | `127.0.0.1:8080` | API REST y reglas de negocio |
+| Backend | `petcare-backend` | `127.0.0.1:8081 -> 8080` | API REST y reglas de negocio |
 | Frontend | `petcare-frontend` | `127.0.0.1:5173` | Interfaz React servida mediante Nginx |
 
 El backend se comunica con PostgreSQL usando el nombre interno `db`. El frontend
@@ -88,7 +88,7 @@ La eliminación de datos solo debe hacerse de forma explícita con `podman compo
 ```bash
 podman ps
 curl -I http://localhost:5173
-curl -i http://localhost:8080/services
+curl -i http://localhost:8081/services
 podman logs --tail=100 petcare-frontend
 podman logs --tail=100 petcare-backend
 ```

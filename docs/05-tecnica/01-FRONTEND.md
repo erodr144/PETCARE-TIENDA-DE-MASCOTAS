@@ -164,11 +164,11 @@ Después de cancelar, el estado local cambia a `CANCELADA` y se muestra un mensa
 
 El archivo `frontend/src/api.js` evita repetir la configuración de `fetch` en cada componente, recibe una ruta y opciones, agrega el encabezado `Content-Type`, ejecuta la petición, interpreta la respuesta como JSON y convierte una respuesta no exitosa en una excepción legible.
 
-La URL base se determina en el siguiente orden, primero se revisa la clave `petcare_api_url`, después se comprueba si el navegador está en `localhost` o `127.0.0.1`, en ese caso se utiliza `http://localhost:8080`, finalmente, si la aplicación se sirve desde otro entorno, se utiliza `/api`.
+La URL base se determina en el siguiente orden, primero se revisa la clave `petcare_api_url`, después se comprueba si el navegador está en `localhost` o `127.0.0.1`, en ese caso se utiliza `http://localhost:8081`, finalmente, si la aplicación se sirve desde otro entorno, se utiliza `/api`.
 
 ```text
 localhost
-    → http://localhost:8080
+    → http://localhost:8081
 
 Servidor interno con Nginx
     → /api

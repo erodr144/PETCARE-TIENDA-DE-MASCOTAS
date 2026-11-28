@@ -22,14 +22,14 @@ wait_for_url() {
 }
 
 wait_for_url "http://127.0.0.1:5173/" "frontend"
-wait_for_url "http://127.0.0.1:8080/services" "backend"
-services_response="$(curl --silent --fail --max-time 5 http://127.0.0.1:8080/services)"
+wait_for_url "http://127.0.0.1:8081/services" "backend"
+services_response="$(curl --silent --fail --max-time 5 http://127.0.0.1:8081/services)"
 service_id="$(printf '%s' "$services_response" | sed -n 's/^\[{"id":"\([^"]*\)".*/\1/p')"
 if [[ -z "$service_id" ]]; then
   echo "ERROR: el backend respondió, pero no devolvió servicios" >&2
   exit 1
 fi
-service_detail="$(curl --silent --fail --max-time 5 "http://127.0.0.1:8080/services/$service_id")"
+service_detail="$(curl --silent --fail --max-time 5 "http://127.0.0.1:8081/services/$service_id")"
 if [[ "$service_detail" != *'"freeSlots":'* || "$service_detail" == *'"freeSlots":[]'* ]]; then
   echo "ERROR: el detalle del servicio no expuso franjas disponibles" >&2
   exit 1
@@ -42,4 +42,4 @@ podman exec petcare-backend sh -lc 'cd /app && ./mvnw -B test'
 echo
 echo "Verificación local completada correctamente"
 echo "Frontend: http://localhost:5173"
-echo "Backend:  http://localhost:8080"
+echo "Backend:  http://localhost:8081"

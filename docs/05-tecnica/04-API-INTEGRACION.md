@@ -76,6 +76,8 @@ formulario.
 
 ## 5.6 Proxy y despliegue
 
-En desarrollo local el navegador usa directamente `http://localhost:8080`. 
+En desarrollo local el navegador usa directamente `http://localhost:8081`, el
+contenedor conserva el puerto interno `8080` y Nginx utiliza ese puerto dentro de la
+red Compose.
 En una entrega servida por Nginx, el navegador solo necesita conocer `/api`; Nginx reenvía esa
 ruta al nombre interno `backend` dentro de la red Compose.

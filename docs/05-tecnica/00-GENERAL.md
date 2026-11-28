@@ -126,7 +126,7 @@ El estado se administra con `useState`, las consultas asociadas al ciclo de vida
 | `petcare_demo_pets` | Persistencia local de mascotas en modo demo |
 | `petcare_api_url` | Sobrescritura opcional de la URL de la API |
 
-El archivo `frontend/src/api.js` centraliza la comunicación HTTP, establece el encabezado JSON, interpreta respuestas, convierte errores del backend en mensajes legibles y define la URL base, en localhost utiliza `http://localhost:8080`, en otro entorno utiliza `/api`, esta última opción permite que Nginx o un servidor equivalente gestione el reenvío interno.
+El archivo `frontend/src/api.js` centraliza la comunicación HTTP, establece el encabezado JSON, interpreta respuestas, convierte errores del backend en mensajes legibles y define la URL base, en localhost utiliza `http://localhost:8081`, en otro entorno utiliza `/api`, esta última opción permite que Nginx o un servidor equivalente gestione el reenvío interno.
 
 ## 7. Backend y Clean Architecture
 
@@ -256,7 +256,7 @@ cd /ruta/donde/se/clono/PetCare
 bash ./deploy/scripts/up-local.sh
 ```
 
-La interfaz queda disponible en `http://localhost:5173`, el backend queda disponible en `http://localhost:8080` y PostgreSQL queda limitado al acceso local definido en Compose.
+La interfaz queda disponible en `http://localhost:5173`, el backend queda disponible en `http://localhost:8081` y PostgreSQL queda limitado al acceso local definido en Compose, dentro de la red de contenedores el backend continúa escuchando en `8080`.
 
 Para detener el entorno se utiliza el script `deploy/scripts/down-local.sh`, para verificar la salud del entorno se utiliza `deploy/scripts/verify-local.sh`, los scripts no deben borrar el volumen de datos como parte del arranque normal.
 

@@ -338,7 +338,7 @@ cd /ruta/donde/se/clono/PetCare
 bash ./deploy/scripts/up-local.sh
 ```
 
-El backend espera el healthcheck de PostgreSQL, el volumen conserva la información y el frontend consume la API mediante `http://localhost:8080` en desarrollo o mediante `/api` cuando Nginx actúa como proxy interno.
+El backend espera el healthcheck de PostgreSQL, el volumen conserva la información y el frontend consume la API mediante `http://localhost:8081` en desarrollo, mientras que dentro de la red de contenedores utiliza el puerto interno `8080` o `/api` cuando Nginx actúa como proxy interno.
 
 ## 20. Alcance actual y evolución
 
