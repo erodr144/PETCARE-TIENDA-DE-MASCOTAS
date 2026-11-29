@@ -45,15 +45,18 @@ public interface TimeSlotRepository extends JpaRepository<TimeSlotJpa, UUID> {
                                                 @Param("startTime") LocalTime startTime,
                                                 @Param("endTime") LocalTime endTime);
 
-    @Query("""
-            select s from TimeSlotJpa s
-            where s.offering.id = :offeringId
-              and s.status = :status
-              and (s.slotDate > :date or (s.slotDate = :date and s.startTime > :time))
-            order by s.slotDate, s.startTime
-            """)
+    // SQL nativo, porque la combinación de fecha y hora provocaba que el
+    // parser JPQL de Hibernate quedara bloqueado durante el arranque.
+    @Query(value = """
+            select *
+            from time_slots
+            where offering_id = :offeringId
+              and status = :status
+              and (slot_date > :date or (slot_date = :date and start_time > :time))
+            order by slot_date, start_time
+            """, nativeQuery = true)
     List<TimeSlotJpa> findByOfferingAndStatusStartingAfter(@Param("offeringId") UUID offeringId,
-                                                           @Param("status") SlotStatus status,
+                                                           @Param("status") String status,
                                                            @Param("date") LocalDate date,
                                                            @Param("time") LocalTime time);
 }

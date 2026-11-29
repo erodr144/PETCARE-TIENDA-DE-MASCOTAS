@@ -10,7 +10,7 @@ bash ./deploy/scripts/up-local.sh
 wait_for_url() {
   local url="$1"
   local label="$2"
-  for attempt in $(seq 1 30); do
+  for attempt in $(seq 1 180); do
     if curl --silent --fail --max-time 3 "$url" >/dev/null; then
       echo "OK  $label: $url"
       return 0
