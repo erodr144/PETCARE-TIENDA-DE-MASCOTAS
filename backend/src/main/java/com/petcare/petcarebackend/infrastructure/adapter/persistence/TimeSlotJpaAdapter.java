@@ -55,7 +55,7 @@ public class TimeSlotJpaAdapter implements TimeSlotRepositoryPort {
     @Override
     public List<TimeSlot> findFreeByOfferingStartingAfter(UUID offeringId, LocalDateTime dateTime) {
         return timeSlotRepository.findByOfferingAndStatusStartingAfter(
-                        offeringId, SlotStatus.LIBRE, dateTime.toLocalDate(), dateTime.toLocalTime()).stream()
+                        offeringId, SlotStatus.LIBRE.name(), dateTime.toLocalDate(), dateTime.toLocalTime()).stream()
                 .map(TimeSlotMapper::toDomain)
                 .toList();
     }

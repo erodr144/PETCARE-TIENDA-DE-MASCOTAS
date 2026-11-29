@@ -102,7 +102,7 @@ public class DemoDataSeeder {
         for (int index = 0; index < providerOfferings.size(); index++) {
             OfferingJpa offering = providerOfferings.get(index);
             boolean hasFutureFreeSlot = !slots.findByOfferingAndStatusStartingAfter(
-                    offering.getId(), SlotStatus.LIBRE, today, now).isEmpty();
+                    offering.getId(), SlotStatus.LIBRE.name(), today, now).isEmpty();
 
             if (!hasFutureFreeSlot) {
                 LocalDate date = firstDate.plusDays(index % 3);
