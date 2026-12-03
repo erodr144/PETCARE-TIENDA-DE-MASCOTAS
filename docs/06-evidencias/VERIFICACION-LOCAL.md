@@ -151,7 +151,7 @@ salud de `petcare-db` y las variables de conexión definidas en `.env`.
 
 ## 9. Evidencia visual opcional
 
-Las capturas son un apoyo para la entrega académica, no hacen parte del
+Las capturas son un apoyo para la entrega del producto, no hacen parte del
 funcionamiento de la aplicación, tampoco son necesarias para levantar los
 contenedores ni para publicar el servicio. Cuando se anexan al informe muestran la
 misma versión del código que fue revisada y ayudan a relacionar cada pantalla con el

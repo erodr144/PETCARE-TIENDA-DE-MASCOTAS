@@ -85,7 +85,7 @@ PetCare
 └── LICENSE
 ```
 
-La carpeta `frontend` contiene la aplicación visual del propietario, la carpeta `backend` contiene el dominio, los casos de uso, los adaptadores y las pruebas, la carpeta `docs` reúne la documentación académica y técnica, la carpeta `deploy/scripts` contiene los comandos de arranque, apagado y verificación, el archivo `compose.yaml` coordina los servicios locales.
+La carpeta `frontend` contiene la aplicación visual del propietario, la carpeta `backend` contiene el dominio, los casos de uso, los adaptadores y las pruebas, la carpeta `docs` reúne la documentación del producto y la documentación técnica, la carpeta `deploy/scripts` contiene los comandos de arranque, apagado y verificación, el archivo `compose.yaml` coordina los servicios locales.
 
 ## 5. Componentes del frontend
 
