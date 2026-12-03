@@ -1,7 +1,8 @@
 # Documentación y evidencias
 
-Esta carpeta reúne la información que acompaña al código de PetCare. Cada documento
-tiene un propósito distinto para que la revisión sea fácil.
+Esta carpeta reúne la información que acompaña al código de PetCare.
+
+Cada documento tiene un propósito distinto para que la revisión sea fácil.
 
 ## Documentos principales
 
@@ -52,14 +53,17 @@ Cada carpeta tiene un propósito diferente, los números indican el orden recome
 | [Video de validación](https://youtu.be/6Y-n2TPvpE0) | Revisar el recorrido funcional y la demostración del prototipo |
 
 El enlace permite revisar las pantallas, los wireframes y las conexiones del flujo.
+
 El archivo editable depende de los permisos configurados en Figma, el prototipo navegable se utiliza para revisar el recorrido de las pantallas.
 
 ## Sobre las imágenes
 
-Las imágenes que estén dentro del repositorio sí aparecen en GitHub después de hacer
-commit y push. Las imágenes que solo estén en el computador o en el documento Word no
-aparecen automáticamente. Por eso cada imagen incluida debe tener una carpeta, un
-nombre descriptivo y una referencia desde un documento.
+Las imágenes que estén dentro del repositorio sí aparecen en GitHub después de hacer commit y push.
 
-No se deben incluir capturas con nombres completos, correos, tokens, contraseñas o
-datos de otras personas. Antes de publicar una captura conviene revisar su contenido.
+Las imágenes que solo estén en el computador o en el documento Word no aparecen automáticamente.
+
+Por eso cada imagen incluida debe tener una carpeta, un nombre descriptivo y una referencia desde un documento.
+
+No se deben incluir capturas con nombres completos, correos, tokens, contraseñas o datos de otras personas.
+
+Antes de publicar una captura conviene revisar su contenido.

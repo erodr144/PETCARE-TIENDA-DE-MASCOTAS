@@ -2,24 +2,19 @@
 
 ## Problema y oportunidad
 
-Cuando una persona necesita cuidar a su mascota suele buscar información en varios
-lugares y confirmar fechas por mensajes separados. Esto dificulta comparar opciones,
-saber qué horario está disponible y conservar una confirmación.
+Cuando una persona necesita cuidar a su mascota suele buscar información en varios lugares y confirmar fechas por mensajes separados.
 
-PetCare reúne ese recorrido en una sola experiencia: el propietario registra sus
-mascotas, consulta servicios, elige una franja y conserva el historial de sus
-solicitudes.
+Esto dificulta comparar opciones, saber qué horario está disponible y conservar una confirmación.
+
+PetCare reúne ese recorrido en una sola experiencia: el propietario registra sus mascotas, consulta servicios, elige una franja y conserva el historial de sus solicitudes.
 
 ### POV
 
-Los propietarios de mascotas necesitan una forma sencilla de comparar servicios y
-coordinar una solicitud porque la información dispersa provoca dudas sobre horarios,
-precios y confirmaciones.
+Los propietarios de mascotas necesitan una forma sencilla de comparar servicios y coordinar una solicitud porque la información dispersa provoca dudas sobre horarios, precios y confirmaciones.
 
 ### Pregunta de oportunidad
 
-¿Cómo podríamos ayudar a una persona a encontrar y solicitar un servicio para su
-mascota sin depender de conversaciones o registros separados?
+¿Cómo podríamos ayudar a una persona a encontrar y solicitar un servicio para su mascota sin depender de conversaciones o registros separados?
 
 ## User Map
 
@@ -79,33 +74,31 @@ El backend se divide en tres niveles claros:
 - **Aplicación:** casos de uso y puertos que expresan lo que el sistema necesita.
 - **Infraestructura:** controladores HTTP, JPA, PostgreSQL, mapeadores y configuración.
 
-Esta separación permite cambiar la forma de persistir o exponer la información sin
-trasladar reglas de negocio al controlador. El detalle está documentado en
-[`docs/04-arquitectura/DECISIONES-BACKEND.md`](../../04-arquitectura/DECISIONES-BACKEND.md).
+Esta separación permite cambiar la forma de persistir o exponer la información sin trasladar reglas de negocio al controlador.
+
+El detalle está documentado en [`docs/04-arquitectura/DECISIONES-BACKEND.md`](../../04-arquitectura/DECISIONES-BACKEND.md).
 
 ## Design Thinking
 
 ### Empatizar
 
-Se observaron las dificultades de quienes necesitan encontrar cuidado para una mascota:
-información repartida, horarios poco claros y confirmaciones difíciles de conservar.
+Se observaron las dificultades de quienes necesitan encontrar cuidado para una mascota: información repartida, horarios poco claros y confirmaciones difíciles de conservar.
 
 ### Definir
 
-El problema se formuló alrededor de la necesidad de centralizar la consulta y la
-solicitud, sin obligar a la persona a repetir la misma información en varios canales.
+El problema se formuló alrededor de la necesidad de centralizar la consulta y la solicitud, sin obligar a la persona a repetir la misma información en varios canales.
 
 ### Idear
 
-Se consideraron una agenda de contactos, un catálogo informativo y una plataforma de
-solicitudes. Se eligió el catálogo con franjas porque permite validar disponibilidad y
-dejar un historial consultable.
+Se consideraron una agenda de contactos, un catálogo informativo y una plataforma de solicitudes.
+
+Se eligió el catálogo con franjas porque permite validar disponibilidad y dejar un historial consultable.
 
 ### Prototipar y probar
 
-El prototipo se llevó a Figma y después a una maquetación funcional con React, CSS y
-JavaScript. Las pantallas principales son login, registro, inicio, mascotas, servicios,
-detalle con franjas y solicitudes.
+El prototipo se llevó a Figma y después a una maquetación funcional con React, CSS y JavaScript.
+
+Las pantallas principales son login, registro, inicio, mascotas, servicios, detalle con franjas y solicitudes.
 
 ## Scrum y planificación
 
@@ -116,16 +109,15 @@ El trabajo se organizó en incrementos cortos:
 3. **MVP funcional:** cuentas, mascotas, servicios, solicitudes e historial.
 4. **Validación:** pruebas técnicas, usabilidad y documentación.
 
-El tablero de GitHub Projects y las evidencias deben enlazarse desde la entrega cuando
-el enlace verificable esté disponible.
+El tablero de GitHub Projects y las evidencias deben enlazarse desde la entrega cuando el enlace verificable esté disponible.
 
 ## Fuentes
 
 - Beck, K., et al. (2001). *Manifiesto por el desarrollo ágil de software*.
-  https://agilemanifesto.org/iso/es/manifesto.html
+https://agilemanifesto.org/iso/es/manifesto.html
 - GitHub. (s. f.). *Acerca de Projects*.
-  https://docs.github.com/es/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
+https://docs.github.com/es/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
 - ISO 25000. (s. f.). *ISO/IEC 25010: Modelo de calidad del producto software*.
-  https://iso25000.com/index.php/normas-iso-25000/iso-25010
+https://iso25000.com/index.php/normas-iso-25000/iso-25010
 - Schwaber, K., & Sutherland, J. (2020). *La guía de Scrum*.
-  https://scrumguides.org/
+https://scrumguides.org/

@@ -85,7 +85,7 @@ PetCare
 └── LICENSE
 ```
 
-La carpeta `frontend` contiene la aplicación visual del propietario, la carpeta `backend` contiene el dominio, los casos de uso, los adaptadores y las pruebas, la carpeta `docs` reúne la documentación académica y técnica, la carpeta `deploy/scripts` contiene los comandos de arranque, apagado y verificación, el archivo `compose.yaml` coordina los servicios locales.
+La carpeta `frontend` contiene la aplicación visual del propietario, la carpeta `backend` contiene el dominio, los casos de uso, los adaptadores y las pruebas, la carpeta `docs` reúne la documentación del producto y la documentación técnica, la carpeta `deploy/scripts` contiene los comandos de arranque, apagado y verificación, el archivo `compose.yaml` coordina los servicios locales.
 
 ## 5. Componentes del frontend
 
@@ -99,7 +99,7 @@ El componente `Dashboard` mantiene la sección visible, organiza la navegación 
 
 El componente `Home` presenta los accesos principales del propietario, no realiza operaciones de persistencia, su responsabilidad es orientar al usuario hacia el registro de mascotas, la búsqueda de servicios y la consulta de solicitudes.
 
-El componente `Pets` consulta las mascotas del propietario mediante `GET /pets`, registra una mascota mediante `POST /registry/pet` y solicita su eliminación mediante `DELETE /registry/pet`, cuando se utiliza el modo demo conserva los datos en el navegador para no generar peticiones al backend.
+El componente `Pets` consulta las mascotas del propietario mediante `GET /pets`, registra una mascota mediante `POST /registry/pet` y solicita su eliminación mediante `DELETE /registry/pet`, cuando se utiliza el modo demo mantiene los datos en memoria durante la sesión actual para no generar peticiones al backend.
 
 El componente `Services` carga el catálogo mediante `GET /services`, filtra por nombre o categoría y abre el detalle de cada servicio, el filtro se calcula con `useMemo`, así se evita recalcular la lista cuando cambia otro estado que no afecta la búsqueda.
 

@@ -1,7 +1,6 @@
 # Guía de revisión de PetCare
 
-Esta guía está pensada para que la profesora pueda clonar el repositorio y recorrer
-el MVP sin depender de explicaciones adicionales.
+Esta guía está pensada para que la profesora pueda clonar el repositorio y recorrer el MVP sin depender de explicaciones adicionales.
 
 ## 1. Levantar la aplicación
 
@@ -12,12 +11,13 @@ bash ./deploy/scripts/up-local.sh
 podman ps
 ```
 
-Abre `http://localhost:5173`. Deben estar disponibles el frontend, el backend y la
-base de datos PostgreSQL.
+Abre `http://localhost:5173`.
 
-Si ya hay contenedores antiguos usando los puertos `5173` o `8080`, deben detenerse
-antes de iniciar el entorno nuevo. No se debe borrar el volumen de PostgreSQL durante
-esta limpieza.
+Deben estar disponibles el frontend, el backend y la base de datos PostgreSQL.
+
+Si ya hay contenedores antiguos usando los puertos `5173` o `8080`, deben detenerse antes de iniciar el entorno nuevo.
+
+No se debe borrar el volumen de PostgreSQL durante esta limpieza.
 
 ## 2. Recorrer el flujo principal
 
@@ -41,8 +41,9 @@ esta limpieza.
 
 ## 4. Registro de resultados
 
-Para cada caso se registra fecha, ambiente, datos usados, respuesta observada y
-captura. La tabla relaciona el caso con la evidencia que se presenta en el informe.
+Para cada caso se registra fecha, ambiente, datos usados, respuesta observada y captura.
+
+La tabla relaciona el caso con la evidencia que se presenta en el informe.
 
 | Caso | Evidencia mínima |
 | --- | --- |
@@ -79,15 +80,12 @@ Captura, como mínimo, estas pantallas:
 7. Historial y cancelación.
 8. `podman ps` con los servicios activos.
 
-El prototipo editable se revisa en
-[PetCare · Wireframes en Figma](https://www.figma.com/design/xW9hgPnPfyJYfWIxTgceb6/PetCare-%E2%80%94-Wireframes?node-id=0-1&m=dev&t=HgUFuiMyQZgx0eLL-1), el recorrido navegable se revisa en [Prototipo navegable de PetCare](https://www.figma.com/proto/xW9hgPnPfyJYfWIxTgceb6/PetCare-%E2%80%94-Wireframes?node-id=1-104&p=f&t=siaqhkVdQb6ppfpl-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A35&show-proto-sidebar=1).
+El prototipo editable se revisa en [PetCare · Wireframes en Figma](https://www.figma.com/design/xW9hgPnPfyJYfWIxTgceb6/PetCare-%E2%80%94-Wireframes?node-id=0-1&m=dev&t=HgUFuiMyQZgx0eLL-1), el recorrido navegable se revisa en [Prototipo navegable de PetCare](https://www.figma.com/proto/xW9hgPnPfyJYfWIxTgceb6/PetCare-%E2%80%94-Wireframes?node-id=1-104&p=f&t=siaqhkVdQb6ppfpl-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A35&show-proto-sidebar=1).
 
 ## 7. Alcance de la verificación
 
-La verificación local se concentra en el recorrido del MVP, la disponibilidad de
-franjas, la creación de solicitudes, la cancelación y la ejecución de las pruebas
-automatizadas. El procedimiento completo está en
-[VERIFICACION-LOCAL.md](../06-evidencias/VERIFICACION-LOCAL.md), donde se relacionan los
-comandos, los casos y los componentes que participan en cada resultado.
+La verificación local se concentra en el recorrido del MVP, la disponibilidad de franjas, la creación de solicitudes, la cancelación y la ejecución de las pruebas automatizadas.
+
+El procedimiento completo está en [VERIFICACION-LOCAL.md](../06-evidencias/VERIFICACION-LOCAL.md), donde se relacionan los comandos, los casos y los componentes que participan en cada resultado.
 
 No se deben publicar archivos `.env`, contraseñas, tokens ni datos personales reales.

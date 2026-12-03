@@ -1,8 +1,8 @@
 # PetCare · Tienda de mascotas
 
-PetCare es una aplicación web académica para organizar el cuidado de las mascotas.
-El recorrido principal es sencillo: crear una cuenta, registrar una mascota,
-consultar un servicio, escoger una franja y revisar o cancelar la solicitud.
+PetCare es una aplicación web para organizar el cuidado de las mascotas.
+
+El recorrido principal es sencillo, crear una cuenta, registrar una mascota, consultar un servicio, escoger una franja y revisar o cancelar la solicitud.
 
 ## Accesos principales
 
@@ -13,8 +13,9 @@ consultar un servicio, escoger una franja y revisar o cancelar la solicitud.
 
 ## Arranque rápido
 
-Se necesita tener instalados Podman y `podman-compose`. El repositorio no instala
-programas en el equipo ni guarda contraseñas reales.
+Se necesita tener instalados Podman y `podman-compose`.
+
+El repositorio no instala programas en el equipo ni guarda contraseñas reales.
 
 Desde la raíz del proyecto se ejecuta un solo comando:
 
@@ -22,8 +23,9 @@ Desde la raíz del proyecto se ejecuta un solo comando:
 bash ./deploy/scripts/up-local.sh
 ```
 
-Después se abre <http://localhost:5173>. El comando construye las imágenes y levanta
-los tres servicios locales:
+Después se abre <http://localhost:5173>.
+
+El comando construye las imágenes y levanta los tres servicios locales.
 
 | Servicio | Contenedor | Puerto |
 | --- | --- | --- |
@@ -37,6 +39,39 @@ Para detener el entorno:
 bash ./deploy/scripts/down-local.sh
 ```
 
+## Pruebas del frontend
+
+La interfaz se puede revisar sin levantar el backend ni depender del túnel de producción, para eso se preparó una batería de pruebas que simula el navegador y permite recorrer las pantallas con datos controlados.
+
+Así se puede comprobar el comportamiento de la aplicación en este equipo antes de publicarla.
+
+Desde la carpeta `frontend` se ejecutan estos comandos.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm test
+pnpm run test:coverage
+pnpm run build
+```
+
+Las pruebas revisan el inicio de sesión, el registro, el modo demo, la sesión guardada, la navegación, las mascotas, los servicios, las franjas disponibles, las solicitudes, la cancelación y los errores de conexión.
+
+También se mide la cobertura del código fuente y se exige como mínimo un ochenta y cinco por ciento en las líneas, las funciones, las ramas y las instrucciones.
+
+El reporte queda en una carpeta local y no se publica en Git.
+
+La última revisión dejó los siguientes resultados.
+
+| Verificación | Resultado |
+| --- | --- |
+| Pruebas del frontend | 26 de 26 exitosas |
+| Líneas e instrucciones | 97,43 por ciento |
+| Funciones | 95,74 por ciento |
+| Ramas | 88,93 por ciento |
+| Compilación de producción | Exitosa |
+
+Estos datos sirven como evidencia de la versión revisada y se deben acompañar con la comprobación manual del recorrido y con la validación integrada del backend.
+
 ## Qué permite hacer
 
 - crear una cuenta e iniciar sesión;
@@ -45,6 +80,14 @@ bash ./deploy/scripts/down-local.sh
 - crear una solicitud para una mascota;
 - consultar el historial y cancelar una solicitud pendiente;
 - impedir reservas duplicadas mediante una respuesta de conflicto `409`.
+
+El modo demo permite recorrer la interfaz sin crear una cuenta ni guardar operaciones reales.
+
+Puede mostrar el catálogo, consultar detalles y seleccionar una franja cuando el backend está disponible, pero no crea solicitudes ni permite cancelarlas.
+
+Después de seleccionar una franja, solicita iniciar sesión o crear una cuenta.
+
+El historial y la cancelación solo están disponibles para una cuenta autenticada, y las mascotas creadas en demo se mantienen durante la sesión actual del navegador.
 
 ## Tecnologías
 
@@ -55,7 +98,7 @@ bash ./deploy/scripts/down-local.sh
 - Clean Architecture en el backend;
 - Figma para el prototipo y los flujos de navegación.
 
-## Recorrido para la demostración
+## Recorrido con una cuenta real
 
 1. Seleccionar **Crear cuenta** y registrar un propietario.
 2. Entrar a **Mis mascotas** y registrar una mascota.
@@ -63,6 +106,10 @@ bash ./deploy/scripts/down-local.sh
 4. Elegir una franja libre, seleccionar la mascota y enviar la solicitud.
 5. Revisar la solicitud en **Solicitudes**.
 6. Cancelarla y confirmar que la franja queda disponible otra vez.
+
+Para mostrar únicamente la interfaz se puede seleccionar **Explorar modo demo**.
+
+Ese recorrido es informativo, requiere que el backend responda para cargar servicios y franjas, y no reemplaza la validación con una cuenta real.
 
 ## Documentación
 
@@ -85,9 +132,11 @@ bash ./deploy/scripts/down-local.sh
 
 ## Instalación en otro equipo
 
-La aplicación se puede ejecutar en cualquier equipo con Podman y Compose. Copia
-`.env.example` a `.env`, ajusta únicamente las variables del entorno y ejecuta el
-script local. Nunca se deben subir `.env`, contraseñas, tokens ni claves privadas.
+La aplicación se puede ejecutar en cualquier equipo con Podman y Compose.
+
+Copia `.env.example` a `.env`, ajusta únicamente las variables del entorno y ejecuta el script local.
+
+Nunca se deben subir `.env`, contraseñas, tokens ni claves privadas.
 
 ## Repositorio
 
@@ -95,4 +144,6 @@ script local. Nunca se deben subir `.env`, contraseñas, tokens ni claves privad
 
 ## Licencia
 
-Este proyecto utiliza la licencia MIT. Consulta [LICENSE](LICENSE).
+Este proyecto utiliza la licencia MIT.
+
+Consulta [LICENSE](LICENSE).

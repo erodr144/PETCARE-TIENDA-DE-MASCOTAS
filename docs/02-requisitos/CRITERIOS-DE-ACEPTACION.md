@@ -2,24 +2,21 @@
 
 ## 1. Propósito
 
-Este documento reúne, de forma independiente, los criterios que permiten comprobar
-si cada historia de usuario del MVP de PetCare se comporta como se espera. La idea es
-que una persona pueda leer una historia, ejecutar el escenario en la interfaz o en la
-API y determinar el resultado sin depender de una interpretación personal.
+Este documento reúne, de forma independiente, los criterios que permiten comprobar si cada historia de usuario del MVP de PetCare se comporta como se espera.
 
-Los criterios no asignan puntajes ni calificaciones. Cada uno se expresa como una
-condición verificable con el formato **Dado / Cuando / Entonces**, acompañado por el
-resultado esperado, la respuesta técnica y la evidencia que debe conservarse.
+La idea es que una persona pueda leer una historia, ejecutar el escenario en la interfaz o en la API y determinar el resultado sin depender de una interpretación personal.
 
-La referencia funcional de cada historia se encuentra en
-[`HISTORIAS-DE-USUARIO.md`](HISTORIAS-DE-USUARIO.md). Los casos PT-01 a PT-07 de la
-documentación funcional sirven como recorrido resumido para ejecutar estas mismas
-validaciones de principio a fin.
+Los criterios no asignan puntajes ni calificaciones.
+
+Cada uno se expresa como una condición verificable con el formato **Dado / Cuando / Entonces**, acompañado por el resultado esperado, la respuesta técnica y la evidencia que debe conservarse.
+
+La referencia funcional de cada historia se encuentra en [`HISTORIAS-DE-USUARIO.md`](HISTORIAS-DE-USUARIO.md).
+
+Los casos PT-01 a PT-07 de la documentación funcional sirven como recorrido resumido para ejecutar estas mismas validaciones de principio a fin.
 
 ## 2. Reglas comunes de validación
 
-Antes de revisar una historia se deben tener en cuenta las siguientes reglas del
-MVP:
+Antes de revisar una historia se deben tener en cuenta las siguientes reglas del MVP:
 
 - El propietario debe utilizar un correo válido y una contraseña de entre 8 y 72 caracteres
 - Una mascota siempre pertenece a un propietario y esa relación se comprueba al crearla y al solicitar un servicio
@@ -33,10 +30,9 @@ MVP:
 
 ## HU-01 · Crear cuenta de propietario
 
-La persona visitante necesita crear una cuenta antes de registrar mascotas o solicitar
-servicios. La validación debe comprobar tanto la experiencia del formulario como la
-regla del backend que impide cuentas duplicadas y evita guardar contraseñas en texto
-plano.
+La persona visitante necesita crear una cuenta antes de registrar mascotas o solicitar servicios.
+
+La validación debe comprobar tanto la experiencia del formulario como la regla del backend que impide cuentas duplicadas y evita guardar contraseñas en texto plano.
 
 | Código | Dado | Cuando | Entonces |
 | --- | --- | --- | --- |
@@ -50,9 +46,9 @@ plano.
 
 ## HU-02 · Iniciar sesión
 
-El inicio de sesión debe permitir que un propietario registrado entre a su espacio de
-trabajo y debe impedir que una credencial incorrecta muestre información privada. La
-validación considera el formulario, la respuesta del backend y la navegación posterior.
+El inicio de sesión debe permitir que un propietario registrado entre a su espacio de trabajo y debe impedir que una credencial incorrecta muestre información privada.
+
+La validación considera el formulario, la respuesta del backend y la navegación posterior.
 
 | Código | Dado | Cuando | Entonces |
 | --- | --- | --- | --- |
@@ -66,10 +62,9 @@ validación considera el formulario, la respuesta del backend y la navegación p
 
 ## HU-03 · Gestionar mascotas
 
-El propietario necesita mantener una lista de mascotas para poder asociarlas a una
-solicitud. El criterio no se limita a que aparezca una tarjeta en pantalla: también
-debe comprobar que la mascota se guarda con su propietario, que no se aceptan datos
-inválidos y que el historial se protege antes de eliminar.
+El propietario necesita mantener una lista de mascotas para poder asociarlas a una solicitud.
+
+El criterio no se limita a que aparezca una tarjeta en pantalla: también debe comprobar que la mascota se guarda con su propietario, que no se aceptan datos inválidos y que el historial se protege antes de eliminar.
 
 | Código | Dado | Cuando | Entonces |
 | --- | --- | --- | --- |
@@ -85,9 +80,9 @@ inválidos y que el historial se protege antes de eliminar.
 
 ## HU-04 · Consultar servicios y franjas disponibles
 
-El catálogo debe ayudar a tomar una decisión real. Por eso la disponibilidad no se
-trata como texto estático: el detalle consulta el backend y presenta únicamente las
-franjas futuras que todavía pueden ser solicitadas.
+El catálogo debe ayudar a tomar una decisión real.
+
+Por eso la disponibilidad no se trata como texto estático: el detalle consulta el backend y presenta únicamente las franjas futuras que todavía pueden ser solicitadas.
 
 | Código | Dado | Cuando | Entonces |
 | --- | --- | --- | --- |
@@ -103,9 +98,9 @@ franjas futuras que todavía pueden ser solicitadas.
 
 ## HU-05 · Solicitar una franja para una mascota
 
-La solicitud es el núcleo del MVP. El resultado correcto exige que la mascota sea del
-propietario, que la franja siga libre y que la creación de la solicitud y la ocupación
-de la franja sean coherentes entre sí.
+La solicitud es el núcleo del MVP.
+
+El resultado correcto exige que la mascota sea del propietario, que la franja siga libre y que la creación de la solicitud y la ocupación de la franja sean coherentes entre sí.
 
 | Código | Dado | Cuando | Entonces |
 | --- | --- | --- | --- |
@@ -121,8 +116,7 @@ de la franja sean coherentes entre sí.
 
 ## HU-06 · Consultar solicitudes e historial
 
-El historial permite comprobar que el sistema no solo registra una acción aislada,
-sino que conserva el estado de cada solicitud y lo relaciona con la cuenta que la creó.
+El historial permite comprobar que el sistema no solo registra una acción aislada, sino que conserva el estado de cada solicitud y lo relaciona con la cuenta que la creó.
 
 | Código | Dado | Cuando | Entonces |
 | --- | --- | --- | --- |
@@ -138,9 +132,9 @@ sino que conserva el estado de cada solicitud y lo relaciona con la cuenta que l
 
 ## HU-07 · Cancelar una solicitud pendiente
 
-La cancelación debe ser segura y visible. No basta con cambiar una etiqueta en la
-interfaz: el backend debe validar al propietario, conservar el historial y liberar la
-franja para que pueda ser elegida nuevamente.
+La cancelación debe ser segura y visible.
+
+No basta con cambiar una etiqueta en la interfaz: el backend debe validar al propietario, conservar el historial y liberar la franja para que pueda ser elegida nuevamente.
 
 | Código | Dado | Cuando | Entonces |
 | --- | --- | --- | --- |
@@ -165,8 +159,6 @@ franja para que pueda ser elegida nuevamente.
 | PT-06 | HU-07 | Cancelar una solicitud pendiente |
 | PT-07 | HU-07 y HU-05 | Volver a seleccionar la franja liberada |
 
-Los resultados reales deben registrarse en
-[`docs/06-evidencias/VERIFICACION-LOCAL.md`](../06-evidencias/VERIFICACION-LOCAL.md). Las
-respuestas esperadas no sustituyen la evidencia: después de ejecutar el recorrido se
-debe indicar qué ocurrió en pantalla, qué respuesta HTTP se recibió y si el caso
-quedó aprobado o requiere corrección.
+Los resultados reales deben registrarse en [`docs/06-evidencias/VERIFICACION-LOCAL.md`](../06-evidencias/VERIFICACION-LOCAL.md).
+
+Las respuestas esperadas no sustituyen la evidencia: después de ejecutar el recorrido se debe indicar qué ocurrió en pantalla, qué respuesta HTTP se recibió y si el caso quedó aprobado o requiere corrección.
