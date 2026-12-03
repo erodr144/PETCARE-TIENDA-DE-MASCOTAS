@@ -23,7 +23,6 @@ beforeEach(() => {
   window.localStorage.clear();
   vi.stubGlobal('confirm', vi.fn(() => true));
 });
-
 afterEach(() => {
   cleanup();
 });
