@@ -1,6 +1,6 @@
 # PetCare · Tienda de mascotas
 
-PetCare es una aplicación web académica para organizar el cuidado de las mascotas.
+PetCare es una aplicación web para organizar el cuidado de las mascotas.
 El recorrido principal es sencillo: crear una cuenta, registrar una mascota,
 consultar un servicio, escoger una franja y revisar o cancelar la solicitud.
 
