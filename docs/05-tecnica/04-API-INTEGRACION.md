@@ -37,7 +37,8 @@
 | `PATCH` | `/service-requests/{id}/accept` | Aceptar solicitud |
 | `PATCH` | `/service-requests/{id}/reject` | Rechazar solicitud |
 
-Estos endpoints existen en el backend para soportar la evolución del dominio. 
+Estos endpoints existen en el backend para soportar la evolución del dominio.
+
 El MVP visual actualmente demuestra principalmente el recorrido del propietario.
 
 ## 5.4 Códigos de respuesta
@@ -70,14 +71,10 @@ Backend
        └── conserva consistencia transaccional
 ```
 
-Si la franja ya fue tomada, el backend responde `409`. `api.js` transforma la respuesta
-en un error legible y `ServiceDetail` lo muestra sin borrar el estado anterior del
-formulario.
+Si la franja ya fue tomada, el backend responde `409`. `api.js` transforma la respuesta en un error legible y `ServiceDetail` lo muestra sin borrar el estado anterior del formulario.
 
 ## 5.6 Proxy y despliegue
 
-En desarrollo local el navegador usa directamente `http://localhost:8081`, el
-contenedor conserva el puerto interno `8080` y Nginx utiliza ese puerto dentro de la
-red Compose.
-En una entrega servida por Nginx, el navegador solo necesita conocer `/api`; Nginx reenvía esa
-ruta al nombre interno `backend` dentro de la red Compose.
+En desarrollo local el navegador usa directamente `http://localhost:8081`, el contenedor conserva el puerto interno `8080` y Nginx utiliza ese puerto dentro de la red Compose.
+
+En una entrega servida por Nginx, el navegador solo necesita conocer `/api`; Nginx reenvía esa ruta al nombre interno `backend` dentro de la red Compose.

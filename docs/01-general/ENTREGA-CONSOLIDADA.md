@@ -1,19 +1,24 @@
 # Documento consolidado del proyecto PetCare
 
-Este documento reúne el contenido que sirve como base para diferentes informes académicos relacionados con PetCare. La portada, la tabla de contenido y los datos específicos de cada actividad se pueden agregar en el documento final según la asignatura correspondiente. El contenido se mantiene alineado con la implementación, el prototipo, las pruebas automatizadas y los instrumentos de verificación incluidos en el repositorio.
+Este documento reúne el contenido que sirve como base para diferentes informes académicos relacionados con PetCare.
+
+La portada, la tabla de contenido y los datos específicos de cada actividad se pueden agregar en el documento final según la asignatura correspondiente.
+
+El contenido se mantiene alineado con la implementación, el prototipo, las pruebas automatizadas y los instrumentos de verificación incluidos en el repositorio.
 
 ## Introducción
 
 PetCare es una aplicación web para organizar el cuidado de mascotas en un solo lugar.
-El problema identificado es la dispersión de información entre chats, llamadas,
-publicaciones y registros manuales. Esa dispersión dificulta comparar servicios,
-conocer la disponibilidad y conservar la confirmación de una solicitud.
 
-La solución propone un recorrido corto para el propietario: crear una cuenta, registrar
-una mascota, consultar servicios, escoger una franja disponible y revisar o cancelar
-la solicitud. El MVP se implementa con React, un backend Java con Spring Boot y una
-base de datos PostgreSQL. La organización del backend aplica Clean Architecture para
-separar las reglas del negocio de la interfaz y de la persistencia.
+El problema identificado es la dispersión de información entre chats, llamadas, publicaciones y registros manuales.
+
+Esa dispersión dificulta comparar servicios, conocer la disponibilidad y conservar la confirmación de una solicitud.
+
+La solución propone un recorrido corto para el propietario: crear una cuenta, registrar una mascota, consultar servicios, escoger una franja disponible y revisar o cancelar la solicitud.
+
+El MVP se implementa con React, un backend Java con Spring Boot y una base de datos PostgreSQL.
+
+La organización del backend aplica Clean Architecture para separar las reglas del negocio de la interfaz y de la persistencia.
 
 ---
 
@@ -23,21 +28,21 @@ separar las reglas del negocio de la interfaz y de la persistencia.
 
 ### 1.1 Descripción general
 
-La línea seleccionada es el desarrollo de una solución web para consultar y solicitar
-servicios de cuidado para mascotas. El sistema integra propietarios, mascotas,
-servicios, franjas horarias y solicitudes en un mismo recorrido.
+La línea seleccionada es el desarrollo de una solución web para consultar y solicitar servicios de cuidado para mascotas.
+
+El sistema integra propietarios, mascotas, servicios, franjas horarias y solicitudes en un mismo recorrido.
 
 ### 1.2 Justificación del proyecto
 
-La propuesta responde a una necesidad concreta de organización. Una persona puede
-tener la información del servicio en un lugar, la disponibilidad en otro y la
-confirmación en una conversación distinta. PetCare concentra esos pasos y deja un
-historial consultable.
+La propuesta responde a una necesidad concreta de organización.
 
-El alcance es adecuado para un MVP porque permite validar primero las funciones
-esenciales: acceso, registro de mascota, consulta de servicios, reserva de franja y
-cancelación. Los pagos, las notificaciones externas y las funciones administrativas
-completas quedan para una etapa posterior.
+Una persona puede tener la información del servicio en un lugar, la disponibilidad en otro y la confirmación en una conversación distinta.
+
+PetCare concentra esos pasos y deja un historial consultable.
+
+El alcance es adecuado para un MVP porque permite validar primero las funciones esenciales: acceso, registro de mascota, consulta de servicios, reserva de franja y cancelación.
+
+Los pagos, las notificaciones externas y las funciones administrativas completas quedan para una etapa posterior.
 
 ### 1.3 Alcance de la documentación
 
@@ -45,9 +50,11 @@ El contenido está organizado para poder utilizarse como soporte de diferentes a
 
 ## 2. Ciclo de Vida del Desarrollo de Software
 
-Se aplica un ciclo incremental. El proyecto avanza desde la comprensión del problema
-hacia el diseño, la implementación, la validación y la documentación. Cada etapa deja
-un resultado revisable.
+Se aplica un ciclo incremental.
+
+El proyecto avanza desde la comprensión del problema hacia el diseño, la implementación, la validación y la documentación.
+
+Cada etapa deja un resultado revisable.
 
 | Etapa | Resultado en PetCare |
 | --- | --- |
@@ -59,8 +66,9 @@ un resultado revisable.
 
 ## 3. Metodología ágil de desarrollo
 
-Se utiliza una organización incremental con objetivos verificables. Cada iteración
-entrega una parte funcional y permite revisar el resultado antes de continuar.
+Se utiliza una organización incremental con objetivos verificables.
+
+Cada iteración entrega una parte funcional y permite revisar el resultado antes de continuar.
 
 | Iteración | Objetivo | Resultado |
 | --- | --- | --- |
@@ -71,14 +79,16 @@ entrega una parte funcional y permite revisar el resultado antes de continuar.
 | 5 | Validar y documentar | Pruebas, ajustes visuales y documentación |
 
 El tablero de GitHub Projects debe anexarse cuando se disponga del enlace verificable.
+
 La documentación no presenta el tablero como evidencia si no está disponible.
 
 ## 4. Design Thinking e investigación con usuarios
 
 ### 4.1 Proceso de investigación
 
-La investigación se enfocó en el recorrido de una persona que necesita encontrar un
-servicio para su mascota. Se identificaron tres dificultades principales:
+La investigación se enfocó en el recorrido de una persona que necesita encontrar un servicio para su mascota.
+
+Se identificaron tres dificultades principales:
 
 1. información repartida entre varios canales;
 2. poca claridad sobre horarios y disponibilidad;
@@ -88,30 +98,28 @@ servicio para su mascota. Se identificaron tres dificultades principales:
 
 #### 4.2.1 Empatizar
 
-El usuario necesita confianza para decidir. Por eso la solución prioriza información
-visible, precios, detalles del servicio, franjas disponibles y confirmaciones claras.
+El usuario necesita confianza para decidir.
+
+Por eso la solución prioriza información visible, precios, detalles del servicio, franjas disponibles y confirmaciones claras.
+
 El usuario principal es el propietario de una mascota.
 
 #### 4.2.2 Definir
 
-**POV:** los propietarios de mascotas necesitan una forma sencilla de comparar servicios
-y coordinar una solicitud porque la información dispersa provoca dudas sobre horarios,
-precios y confirmaciones.
+**POV:** los propietarios de mascotas necesitan una forma sencilla de comparar servicios y coordinar una solicitud porque la información dispersa provoca dudas sobre horarios, precios y confirmaciones.
 
-**Pregunta de oportunidad:** ¿Cómo podríamos ayudar a una persona a encontrar y
-solicitar un servicio para su mascota sin depender de conversaciones o registros
-separados?
+**Pregunta de oportunidad:** ¿Cómo podríamos ayudar a una persona a encontrar y solicitar un servicio para su mascota sin depender de conversaciones o registros separados?
 
 #### 4.2.3 Idear
 
-Se consideraron una agenda de contactos, un catálogo informativo y una plataforma de
-solicitudes. Se priorizó el catálogo con franjas porque permite comparar opciones,
-validar disponibilidad y conservar un historial sin ampliar el alcance del MVP.
+Se consideraron una agenda de contactos, un catálogo informativo y una plataforma de solicitudes.
+
+Se priorizó el catálogo con franjas porque permite comparar opciones, validar disponibilidad y conservar un historial sin ampliar el alcance del MVP.
 
 ### 4.3 Insights y hallazgos
 
 - La disponibilidad debe estar asociada al servicio y no mostrarse como información
-  aislada.
+aislada.
 - La mascota debe seleccionarse dentro del mismo flujo de solicitud.
 - Una solicitud cancelada debe conservarse en el historial.
 - Los conflictos de reserva deben explicarse en lenguaje comprensible.
@@ -130,8 +138,7 @@ validar disponibilidad y conservar un historial sin ampliar el alcance del MVP.
 | Confirmar | Saber si la solicitud quedó guardada | Solicitudes | Perder la confirmación | Historial y estado pendiente |
 | Gestionar | Cancelar si cambia la necesidad | Historial | No liberar la franja | Cancelación y actualización de disponibilidad |
 
-El mapa visual está en `docs/03-diseno/analisis-y-diseno/assets/user-map-petcare.svg` y su
-versión PNG se conserva para anexarla al informe.
+El mapa visual está en `docs/03-diseno/analisis-y-diseno/assets/user-map-petcare.svg` y su versión PNG se conserva para anexarla al informe.
 
 ### 5.2 User Flow
 
@@ -162,9 +169,9 @@ El flujo visual está en `docs/03-diseno/analisis-y-diseno/assets/user-flow-petc
 
 ### 6.2 Alcance y MVP
 
-El MVP incluye registro, login, mascotas, catálogo, detalle, franjas, solicitudes,
-historial y cancelación. No incluye pagos, mensajería, calificaciones, notificaciones
-externas ni administración completa de proveedores.
+El MVP incluye registro, login, mascotas, catálogo, detalle, franjas, solicitudes, historial y cancelación.
+
+No incluye pagos, mensajería, calificaciones, notificaciones externas ni administración completa de proveedores.
 
 ### 6.3 Planificación del primer sprint
 
@@ -212,12 +219,9 @@ El primer sprint se enfocó en dejar el recorrido principal navegable y verifica
 
 ### 7.3 Historias de usuario del MVP
 
-Las historias se organizaron por valor para el propietario y se relacionaron con los
-requisitos funcionales, las pantallas, los endpoints y las pruebas automatizadas. La
-especificación completa, con precondiciones, escenarios principales, excepciones y
-criterios en formato Dado / Cuando / Entonces, está separada entre
-[`docs/02-requisitos/HISTORIAS-DE-USUARIO.md`](../02-requisitos/HISTORIAS-DE-USUARIO.md) y
-[`docs/02-requisitos/CRITERIOS-DE-ACEPTACION.md`](../02-requisitos/CRITERIOS-DE-ACEPTACION.md).
+Las historias se organizaron por valor para el propietario y se relacionaron con los requisitos funcionales, las pantallas, los endpoints y las pruebas automatizadas.
+
+La especificación completa, con precondiciones, escenarios principales, excepciones y criterios en formato Dado / Cuando / Entonces, está separada entre [`docs/02-requisitos/HISTORIAS-DE-USUARIO.md`](../02-requisitos/HISTORIAS-DE-USUARIO.md) y [`docs/02-requisitos/CRITERIOS-DE-ACEPTACION.md`](../02-requisitos/CRITERIOS-DE-ACEPTACION.md).
 
 | Código | Historia | Requisitos | Prioridad | Resultado verificable |
 | --- | --- | --- | --- | --- |
@@ -231,27 +235,27 @@ criterios en formato Dado / Cuando / Entonces, está separada entre
 
 ### 7.3.1 Criterios de aceptación
 
-Los criterios no se reducen a una frase de resultado. Para evitar ambigüedad, cada
-historia se valida con condiciones de entrada, acción, respuesta esperada y escenarios
-de error. Entre las reglas críticas se encuentran:
+Los criterios no se reducen a una frase de resultado.
+
+Para evitar ambigüedad, cada historia se valida con condiciones de entrada, acción, respuesta esperada y escenarios de error.
+
+Entre las reglas críticas se encuentran:
 
 - datos incompletos o inválidos: respuesta `400` y ningún registro parcial;
 - propietario o recurso inexistente: respuesta `404`;
 - recurso perteneciente a otra cuenta: respuesta `403`;
 - franja ocupada, solicitud duplicada o estado incompatible: respuesta `409`;
 - cancelación válida: estado `CANCELADA`, historial actualizado y franja nuevamente
-  disponible;
+disponible;
 - errores transaccionales: la solicitud y la ocupación de la franja se mantienen
-  consistentes.
+consistentes.
 
-La matriz completa de criterios, evidencias y trazabilidad se encuentra en
-[`docs/02-requisitos/CRITERIOS-DE-ACEPTACION.md`](../02-requisitos/CRITERIOS-DE-ACEPTACION.md),
-relacionada con las historias de
-[`docs/02-requisitos/HISTORIAS-DE-USUARIO.md`](../02-requisitos/HISTORIAS-DE-USUARIO.md).
+La matriz completa de criterios, evidencias y trazabilidad se encuentra en [`docs/02-requisitos/CRITERIOS-DE-ACEPTACION.md`](../02-requisitos/CRITERIOS-DE-ACEPTACION.md), relacionada con las historias de [`docs/02-requisitos/HISTORIAS-DE-USUARIO.md`](../02-requisitos/HISTORIAS-DE-USUARIO.md).
 
 ### 7.4 Diagrama de flujo de la solución web
 
 El flujo de negocio se representa en `docs/03-diseno/analisis-y-diseno/assets/user-flow-petcare.svg`.
+
 La relación entre componentes y contenedores está en `docs/04-arquitectura/`.
 
 ---
@@ -262,9 +266,11 @@ La relación entre componentes y contenedores está en `docs/04-arquitectura/`.
 
 ### 8.1 Lineamientos de diseño visual
 
-PetCare utiliza una identidad sobria y cercana. Se priorizan superficies claras,
-tipografía legible, acciones visibles y mensajes directos. El diseño busca que una
-persona pueda completar el recorrido sin depender de una explicación oral.
+PetCare utiliza una identidad sobria y cercana.
+
+Se priorizan superficies claras, tipografía legible, acciones visibles y mensajes directos.
+
+El diseño busca que una persona pueda completar el recorrido sin depender de una explicación oral.
 
 #### 8.1.1 Identidad visual
 
@@ -306,10 +312,9 @@ Los valores se tomaron de `frontend/styles.css`.
 
 ### 8.2 Diseño estructural y wireframes
 
-El wireframe de login está disponible en
-[`docs/03-diseno/wireframes/login-wireframe.svg`](../03-diseno/wireframes/login-wireframe.svg). El archivo
-editable con las pantallas y las conexiones está en
-[Figma](https://www.figma.com/design/xW9hgPnPfyJYfWIxTgceb6/PetCare-%E2%80%94-Wireframes?node-id=0-1&m=dev&t=HgUFuiMyQZgx0eLL-1).
+El wireframe de login está disponible en [`docs/03-diseno/wireframes/login-wireframe.svg`](../03-diseno/wireframes/login-wireframe.svg).
+
+El archivo editable con las pantallas y las conexiones está en [Figma](https://www.figma.com/design/xW9hgPnPfyJYfWIxTgceb6/PetCare-%E2%80%94-Wireframes?node-id=0-1&m=dev&t=HgUFuiMyQZgx0eLL-1).
 
 Las pantallas principales son:
 
@@ -321,8 +326,7 @@ Las pantallas principales son:
 6. selección de franja;
 7. historial de solicitudes.
 
-La distribución separa acceso y contenido, mantiene acciones principales visibles y
-conserva una navegación consistente en las pantallas internas.
+La distribución separa acceso y contenido, mantiene acciones principales visibles y conserva una navegación consistente en las pantallas internas.
 
 ### 8.3 Módulos principales
 
@@ -373,9 +377,9 @@ Aplicación
  └── Solicitudes
 ```
 
-El user flow y el mapa de usuario se encuentran en
-`docs/03-diseno/analisis-y-diseno/assets/`. El recorrido coincide con el Customer Journey Map:
-identificar, buscar, comparar, solicitar, confirmar y gestionar.
+El user flow y el mapa de usuario se encuentran en `docs/03-diseno/analisis-y-diseno/assets/`.
+
+El recorrido coincide con el Customer Journey Map: identificar, buscar, comparar, solicitar, confirmar y gestionar.
 
 ### 8.6 Usabilidad y accesibilidad
 
@@ -390,17 +394,17 @@ identificar, buscar, comparar, solicitar, confirmar y gestionar.
 | Separación de controles | Los botones, campos y tarjetas mantienen espacios y agrupaciones claras | Reglas de layout en `frontend/styles.css` |
 | Lectura asistida | Se emplean HTML semántico, etiquetas y textos de estado, sin depender únicamente del color | Estructura de componentes y estilos |
 
-La interfaz usa controles HTML convencionales, botones con texto y campos asociados a
-etiquetas. La accesibilidad queda documentada desde la implementación mediante foco,
-etiquetas, mensajes textuales y estados que no dependen únicamente del color.
+La interfaz usa controles HTML convencionales, botones con texto y campos asociados a etiquetas.
+
+La accesibilidad queda documentada desde la implementación mediante foco, etiquetas, mensajes textuales y estados que no dependen únicamente del color.
 
 ### 8.7 Pruebas de usabilidad y validación
 
 #### 8.7.1 Perfil de participantes
 
-El perfil recomendado es una persona propietaria de una mascota o que pueda asumir
-ese contexto, con manejo básico de un navegador. El guion permite aplicar la misma
-secuencia a varias personas y comparar observaciones sin alterar el flujo del sistema.
+El perfil recomendado es una persona propietaria de una mascota o que pueda asumir ese contexto, con manejo básico de un navegador.
+
+El guion permite aplicar la misma secuencia a varias personas y comparar observaciones sin alterar el flujo del sistema.
 
 #### 8.7.2 Guion de prueba
 
@@ -412,16 +416,15 @@ Cada participante debe completar sin ayuda:
 4. consultar la solicitud;
 5. cancelarla.
 
-Se registra tiempo total, ayuda solicitada, dificultades, comentarios y tarea no
-completada. El repositorio conserva el instrumento y no incorpora datos personales
-ni resultados atribuidos a participantes que no estén identificados en la evidencia.
+Se registra tiempo total, ayuda solicitada, dificultades, comentarios y tarea no completada.
+
+El repositorio conserva el instrumento y no incorpora datos personales ni resultados atribuidos a participantes que no estén identificados en la evidencia.
 
 #### 8.7.3 y 8.7.4 Instrumento de registro y oportunidades
 
-La validación se registra con una matriz de observación que relaciona la tarea con
-el comportamiento y la decisión de diseño. La matriz evita inventar tiempos o
-respuestas y conserva la trazabilidad entre la observación, el cambio aplicado y la
-versión del código revisada.
+La validación se registra con una matriz de observación que relaciona la tarea con el comportamiento y la decisión de diseño.
+
+La matriz evita inventar tiempos o respuestas y conserva la trazabilidad entre la observación, el cambio aplicado y la versión del código revisada.
 
 | Tarea | Aspecto observado | Registro que se obtiene | Decisión de diseño |
 | --- | --- | --- | --- |
@@ -442,15 +445,15 @@ Los ajustes que sí se pueden relacionar con la versión funcional son:
 - formulario de mascota integrado al flujo;
 - navegación por Inicio, Mis mascotas, Servicios y Solicitudes.
 
-Las observaciones de una sesión pueden anexarse a esta matriz junto con sus capturas,
-sin cambiar la descripción funcional de la aplicación ni presentar como resultado una
-medición que no corresponda a la sesión realizada.
+Las observaciones de una sesión pueden anexarse a esta matriz junto con sus capturas, sin cambiar la descripción funcional de la aplicación ni presentar como resultado una medición que no corresponda a la sesión realizada.
 
 ### 8.8 Maquetación inicial del sistema web
 
-La maquetación actual usa React 19, Vite y CSS. El frontend se compila dentro de una
-imagen Node y se sirve con Nginx. El backend se ejecuta con Spring Boot y se conecta a
-PostgreSQL mediante variables de entorno.
+La maquetación actual usa React 19, Vite y CSS.
+
+El frontend se compila dentro de una imagen Node y se sirve con Nginx.
+
+El backend se ejecuta con Spring Boot y se conecta a PostgreSQL mediante variables de entorno.
 
 El arranque local se realiza con:
 
@@ -458,8 +461,7 @@ El arranque local se realiza con:
 bash ./deploy/scripts/up-local.sh
 ```
 
-La implementación no se presenta como una imagen estática: el flujo consulta la API,
-guarda información y actualiza las franjas y solicitudes.
+La implementación no se presenta como una imagen estática: el flujo consulta la API, guarda información y actualiza las franjas y solicitudes.
 
 ---
 
@@ -468,44 +470,42 @@ guarda información y actualiza las franjas y solicitudes.
 ### 9.1 Conclusiones del análisis y del MVP
 
 El análisis permitió delimitar un problema concreto y convertirlo en un MVP verificable.
-La definición de requisitos y la separación por capas ayudan a evitar que la solución
-crezca sin control. El alcance prioriza el valor central para el propietario y deja
-las funciones secundarias para etapas posteriores.
+
+La definición de requisitos y la separación por capas ayudan a evitar que la solución crezca sin control.
+
+El alcance prioriza el valor central para el propietario y deja las funciones secundarias para etapas posteriores.
 
 ### 9.2 Conclusiones del diseño y validación
 
-El prototipo y la maquetación funcional mantienen el mismo recorrido: acceso, mascota,
-servicio, franja y solicitud. La implementación permite demostrar la conexión entre
-interfaz, API y base de datos. La guía de verificación define el recorrido funcional,
-las pruebas automatizadas, la matriz de observación y la forma de anexar capturas de
-la ejecución que se presente.
+El prototipo y la maquetación funcional mantienen el mismo recorrido: acceso, mascota, servicio, franja y solicitud.
+
+La implementación permite demostrar la conexión entre interfaz, API y base de datos.
+
+La guía de verificación define el recorrido funcional, las pruebas automatizadas, la matriz de observación y la forma de anexar capturas de la ejecución que se presente.
 
 ## 10. Referencias
 
-Agile Manifesto. (2001). *Manifiesto por el desarrollo ágil de software*.
-https://agilemanifesto.org/iso/es/manifesto.html
+Agile Manifesto. (2001). *Manifiesto por el desarrollo ágil de software*. https://agilemanifesto.org/iso/es/manifesto.html
 
 Figma. (s. f.). *Figma design*. https://help.figma.com/
 
-GitHub. (s. f.). *Acerca de Projects*. GitHub Docs.
-https://docs.github.com/es/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
+GitHub. (s. f.). *Acerca de Projects*.
 
-ISO 25000. (s. f.). *ISO/IEC 25010: Modelo de calidad del producto software*.
-https://iso25000.com/index.php/normas-iso-25000/iso-25010
+GitHub Docs. https://docs.github.com/es/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
 
-PostgreSQL Global Development Group. (s. f.). *PostgreSQL documentation*.
-https://www.postgresql.org/docs/
+ISO 25000. (s. f.). *ISO/IEC 25010: Modelo de calidad del producto software*. https://iso25000.com/index.php/normas-iso-25000/iso-25010
+
+PostgreSQL Global Development Group. (s. f.). *PostgreSQL documentation*. https://www.postgresql.org/docs/
 
 React. (s. f.). *React documentation*. https://react.dev/
 
-Spring. (s. f.). *Spring Boot reference documentation*.
-https://docs.spring.io/spring-boot/reference/
+Spring. (s. f.). *Spring Boot reference documentation*. https://docs.spring.io/spring-boot/reference/
 
 Vite. (s. f.). *Vite guide*. https://vite.dev/guide/
 
 Las referencias deben citarse dentro del informe cuando se utilicen sus conceptos.
-La lista final debe conservar el formato APA 7 y la fecha de consulta cuando la
-institución la solicite.
+
+La lista final debe conservar el formato APA 7 y la fecha de consulta cuando la institución la solicite.
 
 ## 11. Anexos
 

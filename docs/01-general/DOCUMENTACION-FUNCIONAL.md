@@ -1,13 +1,14 @@
 # Documentación funcional de PetCare
 
-Este documento cuenta qué puede hacer PetCare y cómo se debe revisar. Está escrito
-para una persona que no necesita conocer el código para probar el sistema.
+Este documento cuenta qué puede hacer PetCare y cómo se debe revisar.
+
+Está escrito para una persona que no necesita conocer el código para probar el sistema.
 
 ## 1. Propósito
 
-PetCare reúne la información de las mascotas, los servicios disponibles y las
-solicitudes de atención. El propietario puede consultar las opciones, escoger una
-franja disponible y conservar el historial de lo que ha solicitado.
+PetCare reúne la información de las mascotas, los servicios disponibles y las solicitudes de atención.
+
+El propietario puede consultar las opciones, escoger una franja disponible y conservar el historial de lo que ha solicitado.
 
 ## 2. Alcance actual
 
@@ -21,22 +22,22 @@ El producto permite:
 - consultar el historial de solicitudes;
 - cancelar una solicitud pendiente y liberar su franja.
 
-Los pagos, las notificaciones externas y la administración completa para proveedores
-quedan fuera de esta versión. Pueden ser ampliaciones posteriores, pero no se deben
-presentar como funciones terminadas del MVP.
+Los pagos, las notificaciones externas y la administración completa para proveedores quedan fuera de esta versión.
+
+Pueden ser ampliaciones posteriores, pero no se deben presentar como funciones terminadas del MVP.
 
 ## 3. Usuario y recorrido principal
 
-El usuario principal es el propietario de una mascota. El recorrido comienza en el
-acceso y termina cuando la persona revisa o cancela una solicitud.
+El usuario principal es el propietario de una mascota.
+
+El recorrido comienza en el acceso y termina cuando la persona revisa o cancela una solicitud.
 
 ```text
 Crear cuenta → Mis mascotas → Servicios → Detalle y franjas
 → Seleccionar mascota → Solicitar → Solicitudes → Cancelar
 ```
 
-La navegación visual está representada en
-`docs/03-diseno/analisis-y-diseno/assets/user-flow-petcare.svg`.
+La navegación visual está representada en `docs/03-diseno/analisis-y-diseno/assets/user-flow-petcare.svg`.
 
 ## 4. Requisitos funcionales
 
@@ -66,10 +67,8 @@ La navegación visual está representada en
 
 ## 6. Historias de usuario y criterios de aceptación
 
-Las historias se documentan en
-[`docs/02-requisitos/HISTORIAS-DE-USUARIO.md`](../02-requisitos/HISTORIAS-DE-USUARIO.md), y sus
-criterios de aceptación están separados en
-[`docs/02-requisitos/CRITERIOS-DE-ACEPTACION.md`](../02-requisitos/CRITERIOS-DE-ACEPTACION.md).
+Las historias se documentan en [`docs/02-requisitos/HISTORIAS-DE-USUARIO.md`](../02-requisitos/HISTORIAS-DE-USUARIO.md), y sus criterios de aceptación están separados en [`docs/02-requisitos/CRITERIOS-DE-ACEPTACION.md`](../02-requisitos/CRITERIOS-DE-ACEPTACION.md).
+
 El segundo documento es la referencia para ejecutar las comprobaciones y contiene:
 
 - objetivo y valor para el usuario;
@@ -90,14 +89,12 @@ El segundo documento es la referencia para ejecutar las comprobaciones y contien
 | HU-06 | Consultar solicitudes e historial | Muestra únicamente la información de la cuenta y conserva los cambios de estado. |
 | HU-07 | Cancelar una solicitud | Permite cancelar solo solicitudes pendientes y libera la franja. |
 
-Esta separación evita criterios ambiguos como “la pantalla funciona” y permite
-comprobar cada historia con una acción, una respuesta, una regla de negocio concreta y
-una evidencia que pueda anexarse al informe.
+Esta separación evita criterios ambiguos como “la pantalla funciona” y permite comprobar cada historia con una acción, una respuesta, una regla de negocio concreta y una evidencia que pueda anexarse al informe.
 
 ## 7. Diseño visual y prototipo
 
-La interfaz utiliza Plus Jakarta Sans, fondo claro, verde petróleo como color
-principal, tarjetas blancas, bordes redondeados y botones con acciones explícitas.
+La interfaz utiliza Plus Jakarta Sans, fondo claro, verde petróleo como color principal, tarjetas blancas, bordes redondeados y botones con acciones explícitas.
+
 Las pantallas documentadas son:
 
 1. Inicio de sesión
@@ -109,8 +106,9 @@ Las pantallas documentadas son:
 7. Detalle y franjas
 8. Solicitudes
 
-El wireframe de apoyo está en `docs/03-diseno/wireframes/login-wireframe.svg`. Las capturas del
-prototipo y de la aplicación deben incorporarse como anexos del informe.
+El wireframe de apoyo está en `docs/03-diseno/wireframes/login-wireframe.svg`.
+
+Las capturas del prototipo y de la aplicación deben incorporarse como anexos del informe.
 
 ## 8. Prueba funcional
 
@@ -124,9 +122,9 @@ prototipo y de la aplicación deben incorporarse como anexos del informe.
 | PT-06 | Cancelar solicitud | Estado cancelado y franja liberada |
 | PT-07 | Solicitar nuevamente | Franja disponible y reservable otra vez |
 
-Los resultados deben registrarse en `docs/06-evidencias/VERIFICACION-LOCAL.md` después de
-ejecutar cada caso. Las respuestas `409` son esperadas cuando se intenta duplicar una
-mascota o reservar una franja que ya está ocupada.
+Los resultados deben registrarse en `docs/06-evidencias/VERIFICACION-LOCAL.md` después de ejecutar cada caso.
+
+Las respuestas `409` son esperadas cuando se intenta duplicar una mascota o reservar una franja que ya está ocupada.
 
 ## 9. Trazabilidad entre requisito, historia, pantalla y API
 
@@ -143,8 +141,7 @@ mascota o reservar una franja que ya está ocupada.
 | RF-09 | HU-06 | Solicitudes | `GET /service-requests/mine` | PT-05 |
 | RF-10 | HU-07 | Solicitudes | `PATCH /service-requests/{id}/cancel` | PT-06 y PT-07 |
 
-Esta relación permite demostrar que la pantalla no está aislada del código: cada
-función visible tiene una ruta de backend y un caso de validación.
+Esta relación permite demostrar que la pantalla no está aislada del código: cada función visible tiene una ruta de backend y un caso de validación.
 
 ## 10. Estados y respuestas esperadas
 
@@ -178,8 +175,9 @@ Desde la raíz del repositorio basta con ejecutar:
 bash ./deploy/scripts/up-local.sh
 ```
 
-Abrir `http://localhost:5173` y seguir el recorrido principal. La guía detallada se
-encuentra en [`GUIA-FUNCIONAMIENTO.md`](GUIA-FUNCIONAMIENTO.md).
+Abrir `http://localhost:5173` y seguir el recorrido principal.
+
+La guía detallada se encuentra en [`GUIA-FUNCIONAMIENTO.md`](GUIA-FUNCIONAMIENTO.md).
 
 ## 13. Evidencias de la solución
 
@@ -190,5 +188,4 @@ encuentra en [`GUIA-FUNCIONAMIENTO.md`](GUIA-FUNCIONAMIENTO.md).
 - diagramas, wireframes y prototipo enlazados desde `docs/README.md`;
 - referencias académicas organizadas en la entrega consolidada.
 
-Las capturas de la ejecución se incorporan al informe académico con la misma versión
-del código que se presenta en este repositorio.
+Las capturas de la ejecución se incorporan al informe académico con la misma versión del código que se presenta en este repositorio.

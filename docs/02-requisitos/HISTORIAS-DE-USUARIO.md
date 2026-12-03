@@ -6,10 +6,9 @@
 
 ## 1. Propósito
 
-Este documento define las historias de usuario del MVP de PetCare y establece cómo
-se verifica cada comportamiento. La redacción usa el formato **Dado / Cuando /
-Entonces** para que el requisito sea comprobable desde la interfaz, la API y las
-pruebas automatizadas del backend.
+Este documento define las historias de usuario del MVP de PetCare y establece cómo se verifica cada comportamiento.
+
+La redacción usa el formato **Dado / Cuando / Entonces** para que el requisito sea comprobable desde la interfaz, la API y las pruebas automatizadas del backend.
 
 Las historias se derivan del recorrido principal del propietario:
 
@@ -18,9 +17,9 @@ Crear cuenta → Iniciar sesión → Registrar mascota → Consultar servicios
 → Elegir franja → Solicitar servicio → Revisar solicitudes → Cancelar si aplica
 ```
 
-El MVP actual utiliza identificadores de propietario enviados desde el cliente para
-las operaciones que todavía no cuentan con JWT. Esta es una decisión temporal del
-prototipo funcional y no debe confundirse con una autorización definitiva.
+El MVP actual utiliza identificadores de propietario enviados desde el cliente para las operaciones que todavía no cuentan con JWT.
+
+Esta es una decisión temporal del prototipo funcional y no debe confundirse con una autorización definitiva.
 
 ## 2. Alcance y reglas comunes
 
@@ -53,9 +52,7 @@ prototipo funcional y no debe confundirse con una autorización definitiva.
 
 ## HU-01 · Crear cuenta de propietario
 
-**Como** visitante  
-**quiero** registrar mis datos básicos en PetCare  
-**para** crear una cuenta y gestionar mis mascotas y solicitudes.
+**Como** visitante **quiero** registrar mis datos básicos en PetCare **para** crear una cuenta y gestionar mis mascotas y solicitudes.
 
 | Elemento | Definición |
 | --- | --- |
@@ -76,7 +73,7 @@ prototipo funcional y no debe confundirse con una autorización definitiva.
 2. El sistema valida los campos antes de enviarlos.
 3. El backend verifica que el correo esté disponible.
 4. El sistema crea la cuenta y almacena la contraseña protegida mediante el servicio
-   de codificación configurado.
+de codificación configurado.
 5. La interfaz informa que el registro fue exitoso y permite continuar al acceso.
 
 ### Criterios de aceptación
@@ -93,22 +90,20 @@ prototipo funcional y no debe confundirse con una autorización definitiva.
 - `400`: datos ausentes o inválidos.
 - `409`: correo ya registrado.
 - Error de conexión: la interfaz comunica que el backend no está disponible y permite
-  reintentar sin perder los datos que el navegador conserve.
+reintentar sin perder los datos que el navegador conserve.
 
 ### Evidencia técnica
 
 - Endpoint: `RegistryController.registryOwner`.
 - Caso automatizado: `RegisterOwnerServiceTest.savesOwnerWithHashedPasswordAndReturnsItsId`.
 - Casos de rechazo: `rejectsAlreadyRegisteredEmail`,
-  `rejectsEmailAlreadyRegisteredByProvider` y `rejectsInvalidEmailBeforeTouchingRepository`.
+`rejectsEmailAlreadyRegisteredByProvider` y `rejectsInvalidEmailBeforeTouchingRepository`.
 
 ---
 
 ## HU-02 · Iniciar sesión
 
-**Como** propietario registrado  
-**quiero** autenticarme con mi correo y contraseña  
-**para** acceder a mis mascotas y solicitudes.
+**Como** propietario registrado **quiero** autenticarme con mi correo y contraseña **para** acceder a mis mascotas y solicitudes.
 
 | Elemento | Definición |
 | --- | --- |
@@ -137,18 +132,15 @@ prototipo funcional y no debe confundirse con una autorización definitiva.
 - Endpoint: `AuthController.login`.
 - DTO de entrada: `LoginOwnerRequest`.
 - La contraseña se compara mediante el servicio de codificación; no se compara ni se
-  documenta como texto plano.
+documenta como texto plano.
 - En la entrega académica, este recorrido debe acompañarse con una evidencia manual
-  de acceso válido y de credenciales rechazadas, porque no existe un caso de prueba
-  automatizado específico para el controlador de autenticación.
+de acceso válido y de credenciales rechazadas, porque no existe un caso de prueba automatizado específico para el controlador de autenticación.
 
 ---
 
 ## HU-03 · Gestionar mascotas
 
-**Como** propietario  
-**quiero** registrar, consultar y eliminar mis mascotas cuando sea permitido  
-**para** asociarlas a una solicitud de servicio.
+**Como** propietario **quiero** registrar, consultar y eliminar mis mascotas cuando sea permitido **para** asociarlas a una solicitud de servicio.
 
 | Elemento | Definición |
 | --- | --- |
@@ -183,23 +175,21 @@ prototipo funcional y no debe confundirse con una autorización definitiva.
 - Edad entera mayor o igual a cero.
 - Descripción opcional de máximo 500 caracteres.
 - La relación mascota-propietario se valida también al solicitar un servicio; no basta
-  con enviar un identificador ajeno.
+con enviar un identificador ajeno.
 
 ### Evidencia técnica
 
 - Casos automatizados: `RegisterPetServiceTest.savesPetAndReturnsItsId`,
-  `rejectsUnknownOwner` y `rejectsDuplicateNameForSameOwner`.
+`rejectsUnknownOwner` y `rejectsDuplicateNameForSameOwner`.
 - Consulta: `ListPetsServiceTest.returnsThePetsOfTheOwner`.
 - Control de acceso de mascota en solicitud:
-  `ServiceRequestControllerTest.returnsForbiddenForPetOfAnotherOwner`.
+`ServiceRequestControllerTest.returnsForbiddenForPetOfAnotherOwner`.
 
 ---
 
 ## HU-04 · Consultar servicios y franjas disponibles
 
-**Como** propietario  
-**quiero** consultar el catálogo, el detalle y las franjas disponibles  
-**para** elegir una opción adecuada para mi mascota.
+**Como** propietario **quiero** consultar el catálogo, el detalle y las franjas disponibles **para** elegir una opción adecuada para mi mascota.
 
 | Elemento | Definición |
 | --- | --- |
@@ -237,9 +227,7 @@ prototipo funcional y no debe confundirse con una autorización definitiva.
 
 ## HU-05 · Solicitar una franja para una mascota
 
-**Como** propietario  
-**quiero** seleccionar una mascota y una franja libre  
-**para** solicitar un servicio sin perder la disponibilidad de la agenda.
+**Como** propietario **quiero** seleccionar una mascota y una franja libre **para** solicitar un servicio sin perder la disponibilidad de la agenda.
 
 | Elemento | Definición |
 | --- | --- |
@@ -262,9 +250,9 @@ prototipo funcional y no debe confundirse con una autorización definitiva.
 2. La aplicación carga las mascotas del propietario.
 3. La persona selecciona una mascota y pulsa **Solicitar**.
 4. El backend verifica propietario, mascota, servicio y franja dentro de una operación
-   transaccional.
+transaccional.
 5. Se crea la solicitud en estado `PENDIENTE`, se registra su primera entrada de
-   historial y se ocupa la franja.
+historial y se ocupa la franja.
 6. La aplicación muestra la confirmación y permite ir a **Solicitudes**.
 
 ### Criterios de aceptación
@@ -281,9 +269,10 @@ prototipo funcional y no debe confundirse con una autorización definitiva.
 ### Regla de productos
 
 El backend también contempla productos con `purchaseType` (`RETIRO` o `ENTREGA`).
-Para el flujo académico principal se valida el caso de servicio con franja. Si se
-prueba un producto, el tipo de compra es obligatorio y una franja de producto no se
-ocupa como una cita de servicio.
+
+Para el flujo académico principal se valida el caso de servicio con franja.
+
+Si se prueba un producto, el tipo de compra es obligatorio y una franja de producto no se ocupa como una cita de servicio.
 
 ### Evidencia técnica
 
@@ -293,15 +282,13 @@ ocupa como una cita de servicio.
 - `CreateServiceRequestServiceTest.rejectsPetWithOverlappingService`.
 - `CreateServiceRequestServiceTest.rejectsSlotThatAlreadyStarted`.
 - `ServiceRequestControllerTest.returnsConflictForUnavailableSlot` y
-  `returnsConflictForDuplicateRequest`.
+`returnsConflictForDuplicateRequest`.
 
 ---
 
 ## HU-06 · Consultar solicitudes e historial
 
-**Como** propietario  
-**quiero** consultar mis solicitudes y el historial de cambios  
-**para** conocer la fecha, el servicio, la mascota y el estado de cada solicitud.
+**Como** propietario **quiero** consultar mis solicitudes y el historial de cambios **para** conocer la fecha, el servicio, la mascota y el estado de cada solicitud.
 
 | Elemento | Definición |
 | --- | --- |
@@ -323,9 +310,9 @@ ocupa como una cita de servicio.
 
 ### Estados visibles
 
-La interfaz representa, como mínimo, `PENDIENTE`, `ACEPTADA`, `RECHAZADA` y
-`CANCELADA`. Una solicitud pendiente muestra la acción **Cancelar**; los demás
-estados no deben ofrecer una cancelación que el backend no permita.
+La interfaz representa, como mínimo, `PENDIENTE`, `ACEPTADA`, `RECHAZADA` y `CANCELADA`.
+
+Una solicitud pendiente muestra la acción **Cancelar**; los demás estados no deben ofrecer una cancelación que el backend no permita.
 
 ### Evidencia técnica
 
@@ -339,9 +326,7 @@ estados no deben ofrecer una cancelación que el backend no permita.
 
 ## HU-07 · Cancelar una solicitud pendiente
 
-**Como** propietario  
-**quiero** cancelar una solicitud que aún está pendiente  
-**para** liberar la franja si ya no necesito el servicio.
+**Como** propietario **quiero** cancelar una solicitud que aún está pendiente **para** liberar la franja si ya no necesito el servicio.
 
 | Elemento | Definición |
 | --- | --- |
@@ -375,7 +360,7 @@ estados no deben ofrecer una cancelación que el backend no permita.
 - `ServiceRequestControllerTest.cancellationReturnsForbiddenForAnotherOwner`.
 - `ServiceRequestControllerTest.cancellationReturnsConflictWhenRequestIsNotPending`.
 - La implementación de `RespondServiceRequestService` libera la franja y registra el
-  cambio en el historial dentro de una operación transaccional.
+cambio en el historial dentro de una operación transaccional.
 
 ---
 
@@ -393,8 +378,7 @@ estados no deben ofrecer una cancelación que el backend no permita.
 
 ## 5. Definición de terminado de una historia
 
-Una historia se considera lista para demostración cuando se cumplen todas estas
-condiciones:
+Una historia se considera lista para demostración cuando se cumplen todas estas condiciones:
 
 1. La pantalla permite iniciar la acción y muestra estados de carga, éxito y error.
 2. La API valida los datos y las relaciones de propiedad involucradas.
@@ -406,10 +390,10 @@ condiciones:
 ## 6. Límites actuales y evolución
 
 - La identificación del propietario todavía viaja como `ownerId` o `accountId` en
-  algunas operaciones. La evolución prevista es reemplazarlo por el usuario del token
-  JWT cuando se cierre la autenticación.
+algunas operaciones.
+
+La evolución prevista es reemplazarlo por el usuario del token JWT cuando se cierre la autenticación.
 - La interfaz principal del MVP está enfocada en el propietario. Las operaciones de
-  proveedor existen en el dominio y en la API, pero no forman parte del recorrido
-  académico principal documentado aquí.
+proveedor existen en el dominio y en la API, pero no forman parte del recorrido académico principal documentado aquí.
 - Los tiempos de respuesta deben registrarse con una medición real del entorno de
-  prueba; no se presentan cifras estimadas como evidencia.
+prueba; no se presentan cifras estimadas como evidencia.

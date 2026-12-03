@@ -1,7 +1,8 @@
 # Diagramas de arquitectura
 
-Estos diagramas fueron ajustados para representar la versión actual de PetCare. No
-incluyen funciones que no forman parte del MVP ni nombres de personas.
+Estos diagramas fueron ajustados para representar la versión actual de PetCare.
+
+No incluyen funciones que no forman parte del MVP ni nombres de personas.
 
 | Diagrama | Qué muestra |
 | --- | --- |
@@ -10,5 +11,4 @@ incluyen funciones que no forman parte del MVP ni nombres de personas.
 | [Contenedores](diagrama-contenedores.svg) | Frontend, backend, PostgreSQL y red Podman |
 | [Despliegue](diagrama-despliegue.svg) | Navegador, frontend, backend, PostgreSQL y puerto del dominio |
 
-El código fuente y la explicación de cada parte están en
-[`Documentación técnica general`](../05-tecnica/00-GENERAL.md).
+El código fuente y la explicación de cada parte están en [`Documentación técnica general`](../05-tecnica/00-GENERAL.md).

@@ -17,6 +17,6 @@ El archivo editable contiene las pantallas, el UI Kit, los wireframes y las cone
 - `../analisis-y-diseno/assets/user-map-petcare.svg`: mapa de usuario
 - `../analisis-y-diseno/assets/*.png`: versiones listas para anexar al informe
 
-Las capturas del prototipo deben agregarse aquí solo cuando no contengan datos
-personales. Las pantallas de la aplicación real se documentan aparte en
-`../../06-evidencias/`.
+Las capturas del prototipo deben agregarse aquí solo cuando no contengan datos personales.
+
+Las pantallas de la aplicación real se documentan aparte en `../../06-evidencias/`.

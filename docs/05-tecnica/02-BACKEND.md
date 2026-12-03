@@ -344,10 +344,7 @@ El backend espera el healthcheck de PostgreSQL, el volumen conserva la informaci
 
 El backend contiene capacidades para propietario y proveedor, pero el frontend del MVP presenta principalmente el recorrido del propietario, por esa razón algunos endpoints existen como base para una ampliación y no como pantallas terminadas.
 
-La autenticación de esta versión utiliza el identificador enviado por el cliente en
-ciertas operaciones y protege las contraseñas mediante hash, el diseño deja separado
-el punto donde una versión posterior puede asociar las operaciones con un token y con
-roles autenticados.
+La autenticación de esta versión utiliza el identificador enviado por el cliente en ciertas operaciones y protege las contraseñas mediante hash, el diseño deja separado el punto donde una versión posterior puede asociar las operaciones con un token y con roles autenticados.
 
 El modelo está preparado para ampliar servicios, proveedores, franjas y estados sin mezclar esas decisiones con la interfaz, la aplicación de nuevas reglas debe realizarse en los casos de uso y en el dominio, no en el controlador ni en React.
 

@@ -148,7 +148,11 @@ Si el backend responde `409 Conflict`, significa que la franja dejó de estar li
 
 Esta decisión es importante porque la interfaz puede mostrar información que cambió entre la consulta y el clic, la validación definitiva siempre pertenece al backend.
 
-Si se utiliza el modo demo y se selecciona una franja, la pantalla solicita iniciar sesión o crear una cuenta antes de continuar, no se simula una solicitud persistente que el backend no pueda conocer.
+Si se utiliza el modo demo y se selecciona una franja, la pantalla solicita iniciar sesión o crear una cuenta antes de continuar.
+
+No se simula una solicitud persistente que el backend no pueda conocer.
+
+El demo permite consultar el catálogo, abrir el detalle y marcar visualmente una franja, pero no permite crear ni cancelar solicitudes.
 
 ## 13. Componente `History`
 
@@ -221,17 +225,13 @@ La interfaz utiliza tamaños flexibles, separación entre controles, campos con 
 
 ## 18. Pruebas automáticas y cobertura
 
-Para revisar la interfaz se utiliza un navegador simulado y se hacen las mismas
-acciones que haría una persona, como escribir en los campos, cambiar de pantalla,
-seleccionar una franja y enviar una solicitud. La prueba no necesita una base de
-datos ni un túnel activo, porque las respuestas del cliente HTTP se controlan durante
-la ejecución.
+Para revisar la interfaz se utiliza un navegador simulado y se hacen las mismas acciones que haría una persona, como escribir en los campos, cambiar de pantalla, seleccionar una franja y enviar una solicitud.
 
-La prueba de la pantalla principal revisa el inicio de sesión, el registro, el modo
-demo, la sesión guardada, la navegación, las mascotas, los servicios, las franjas,
-las solicitudes, la cancelación y los mensajes de error. También hay una prueba
-separada para revisar las respuestas JSON, los errores HTTP, las respuestas vacías,
-los fallos de conexión y los tiempos de espera.
+La prueba no necesita una base de datos ni un túnel activo, porque las respuestas del cliente HTTP se controlan durante la ejecución.
+
+La prueba de la pantalla principal revisa el inicio de sesión, el registro, el modo demo, la sesión guardada, la navegación, las mascotas, los servicios, las franjas, las solicitudes, la cancelación y los mensajes de error.
+
+También hay una prueba separada para revisar las respuestas JSON, los errores HTTP, las respuestas vacías, los fallos de conexión y los tiempos de espera.
 
 Para repetir la revisión se ejecutan estos comandos.
 
@@ -243,15 +243,25 @@ pnpm run test:coverage
 pnpm run build
 ```
 
-La cobertura revisa el código de la interfaz y exige como mínimo un ochenta y cinco
-por ciento en líneas, instrucciones, funciones y ramas. En la última revisión se
-obtuvieron 26 pruebas exitosas, 97,43 por ciento en líneas e instrucciones, 95,74
-por ciento en funciones y 88,93 por ciento en ramas.
+Los resultados de la última revisión se resumen en la siguiente tabla.
 
-Durante esta revisión también se ajustó el cliente HTTP, antes un header personalizado
-podía reemplazar el tipo de contenido que se enviaba por defecto. Ahora los dos se
-conservan, de manera que la petición sigue enviando JSON y también puede recibir
-headers adicionales cuando los necesita.
+| Verificación | Resultado |
+| --- | --- |
+| Suite de frontend | 26 de 26 pruebas exitosas |
+| Líneas e instrucciones | 97,43 por ciento |
+| Funciones | 95,74 por ciento |
+| Ramas | 88,93 por ciento |
+| Build de producción | Exitoso |
+
+La cobertura revisa el código de la interfaz y exige como mínimo un ochenta y cinco por ciento en líneas, instrucciones, funciones y ramas.
+
+Los resultados detallados de la última revisión se conservan en la tabla anterior.
+
+Durante esta revisión también se ajustó el cliente HTTP.
+
+Antes un header personalizado podía reemplazar el tipo de contenido que se enviaba por defecto.
+
+Ahora los dos se conservan, de manera que la petición sigue enviando JSON y también puede recibir headers adicionales cuando los necesita.
 
 ## 18. Build y entrega con Nginx
 
@@ -361,16 +371,19 @@ Los avisos utilizan clases de estado y `role="alert"`, el objetivo es que el men
 
 El modo real utiliza un propietario con identificador proveniente del backend, las consultas y modificaciones se envían a la API y los datos quedan persistidos en PostgreSQL.
 
-El modo demo utiliza un propietario temporal sin identificador de backend, las mascotas se manejan en memoria y en `localStorage`, los servicios siguen dependiendo de la API para mostrar información real, la creación de una solicitud exige autenticación para no generar una reserva que no tenga propietario persistido.
+El modo demo utiliza un propietario temporal sin identificador de backend, las mascotas se manejan en memoria durante la sesión actual, los servicios y las franjas siguen dependiendo de la API para mostrar información real, la selección de una franja es solo visual y la creación o cancelación de una solicitud exige autenticación para no generar una operación que no tenga propietario persistido.
 
 | Capacidad | Cuenta real | Modo demo |
 | --- | --- | --- |
 | Ver interfaz | Sí | Sí |
 | Consultar servicios | Sí | Sí, requiere backend disponible |
-| Registrar mascota | Backend | Navegador |
-| Eliminar mascota | Backend | Navegador |
+| Registrar mascota | Backend | Memoria de la sesión |
+| Eliminar mascota | Backend | Memoria de la sesión |
+| Consultar franjas | API y backend | Sí, requiere backend disponible |
+| Seleccionar franja | Sí | Solo visual |
 | Crear solicitud | Backend | No, solicita autenticación |
 | Consultar historial | Backend | No, solicita autenticación |
+| Cancelar solicitud | Backend | No, solicita autenticación |
 
 Esta separación permite realizar una demostración visual sin confundir datos temporales con información real de la aplicación.
 
@@ -400,14 +413,9 @@ La información debe conservar la relación entre pantalla, estado, petición, r
 
 ## 29. Alcance actual y evolución
 
-El frontend implementa el recorrido principal del propietario, mientras el backend
-contiene capacidades adicionales para proveedores, publicación de servicios, creación
-de franjas y respuesta de solicitudes, esas capacidades forman parte de la base del
-dominio y pueden incorporarse a nuevas pantallas sin modificar la integración actual.
+El frontend implementa el recorrido principal del propietario, mientras el backend contiene capacidades adicionales para proveedores, publicación de servicios, creación de franjas y respuesta de solicitudes, esas capacidades forman parte de la base del dominio y pueden incorporarse a nuevas pantallas sin modificar la integración actual.
 
-La sesión actual se conserva en `localStorage`, el MVP utiliza identificadores de
-propietario en las solicitudes y la arquitectura mantiene separado el punto de
-integración donde una versión posterior puede incorporar JWT y roles autenticados.
+La sesión actual se conserva en `localStorage`, el MVP utiliza identificadores de propietario en las solicitudes y la arquitectura mantiene separado el punto de integración donde una versión posterior puede incorporar JWT y roles autenticados.
 
 La arquitectura permite agregar nuevas pantallas sin mezclar la lógica con PostgreSQL, los nuevos componentes deben utilizar el cliente `api.js`, consumir contratos documentados y delegar las reglas de negocio al backend.
 

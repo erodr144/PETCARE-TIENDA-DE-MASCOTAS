@@ -52,7 +52,9 @@ El frontend solo consume la API: no entra a repositorios ni conoce cómo están 
 
 ## Persistencia y ejecución
 
-PostgreSQL guarda propietarios, mascotas, publicaciones, franjas y solicitudes. Los ajustes locales se manejan con variables de entorno y en el repositorio solo queda `.env.example` como referencia.
+PostgreSQL guarda propietarios, mascotas, publicaciones, franjas y solicitudes.
+
+Los ajustes locales se manejan con variables de entorno y en el repositorio solo queda `.env.example` como referencia.
 
 Para levantar todo el entorno se ejecuta:
 
