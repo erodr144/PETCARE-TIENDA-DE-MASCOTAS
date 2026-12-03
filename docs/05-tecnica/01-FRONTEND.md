@@ -219,6 +219,41 @@ Los textos no dependen únicamente del color, los estados utilizan etiquetas esc
 
 La interfaz utiliza tamaños flexibles, separación entre controles, campos con foco visible y una estructura responsive, estas decisiones facilitan el uso en pantallas amplias y pequeñas.
 
+## 18. Pruebas automáticas y cobertura
+
+El frontend utiliza Vitest como ejecutor, `jsdom` como navegador simulado, Testing
+Library para consultar los controles por sus nombres visibles y `user-event` para
+reproducir acciones reales de la persona usuaria. Las pruebas no dependen de una
+base de datos ni de un túnel, porque el módulo `api.js` se sustituye por respuestas
+controladas en las pruebas de componentes y se prueba por separado en su propia
+suite.
+
+La suite de componentes se encuentra en `frontend/src/App.test.jsx` y cubre los
+recorridos principales, autenticación, registro, modo demo, sesión guardada,
+navegación, mascotas, catálogo, detalle de servicio, selección de franjas,
+solicitudes, cancelación y estados de error. La suite de `frontend/src/api.test.js`
+comprueba la construcción de headers, respuestas JSON y vacías, errores HTTP,
+respuestas temporales del proxy, fallos de conexión y timeout.
+
+Los comandos reproducibles son:
+
+```bash
+cd frontend
+pnpm install --frozen-lockfile
+pnpm test
+pnpm run test:coverage
+pnpm run build
+```
+
+La cobertura incluye el código fuente de `src`, excluye solamente `main.jsx` por ser
+el bootstrap de React y exige 85% como mínimo en líneas, statements, funciones y
+ramas. La verificación local más reciente obtuvo 26 pruebas exitosas, 97,43% en
+líneas y statements, 95,74% en funciones y 88,93% en ramas.
+
+Durante esta revisión también se corrigió `api.js` para que un header personalizado
+no elimine el `Content-Type: application/json` predeterminado. Esto mantiene el
+contrato de las peticiones sin impedir que una llamada agregue sus propios headers.
+
 ## 18. Build y entrega con Nginx
 
 El archivo `frontend/Dockerfile` utiliza una primera etapa con Node 22 Alpine, instala pnpm mediante Corepack, instala las dependencias y ejecuta `pnpm run build`, después utiliza una segunda etapa con Nginx y copia la carpeta `dist` al directorio público del servidor.

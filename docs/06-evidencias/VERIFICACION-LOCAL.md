@@ -62,6 +62,26 @@ La construcción independiente del frontend se ejecuta con:
     pnpm install --frozen-lockfile
     pnpm run build
 
+La batería específica del frontend se ejecuta con:
+
+    cd frontend
+    pnpm install --frozen-lockfile
+    pnpm test
+    pnpm run test:coverage
+
+La configuración de Vitest utiliza `jsdom` para montar los componentes de React,
+Testing Library para interactuar con los controles visibles y mocks del cliente HTTP
+para separar la prueba de la interfaz de la disponibilidad de la API. La suite cubre
+el inicio de sesión, el registro, el modo demo, la sesión guardada, la navegación,
+las mascotas, el catálogo de servicios, la disponibilidad, la creación y cancelación
+de solicitudes, los errores del backend y la traducción de errores de red.
+
+El umbral mínimo está fijado en 85% para líneas, statements, funciones y ramas. En
+la ejecución local del 2 de diciembre de 2026 se obtuvieron 26 pruebas exitosas,
+97,43% de líneas y statements, 95,74% de funciones y 88,93% de ramas. El directorio
+`frontend/coverage/` se conserva como artefacto local opcional y está excluido del
+control de versiones para no mezclar reportes generados con el código fuente.
+
 La batería del backend se ejecuta dentro de su carpeta con:
 
     cd backend

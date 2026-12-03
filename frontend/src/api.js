@@ -14,8 +14,8 @@ export async function api(path, options = {}) {
 
   try {
     response = await fetch(`${API_BASE}${path}`, {
-      headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
       ...options,
+      headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
       signal: options.signal || controller.signal,
     });
   } catch (error) {

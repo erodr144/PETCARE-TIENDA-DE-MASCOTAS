@@ -37,6 +37,34 @@ Para detener el entorno:
 bash ./deploy/scripts/down-local.sh
 ```
 
+## Pruebas automáticas del frontend
+
+Las pruebas del frontend se ejecutan de forma independiente del backend, usando
+Vitest, Testing Library y un navegador simulado con `jsdom`. Esto permite validar
+los recorridos de la interfaz sin enviar datos reales ni depender de que el túnel
+de producción esté disponible.
+
+Desde la carpeta `frontend` se puede ejecutar:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm test
+pnpm run test:coverage
+pnpm run build
+```
+
+La suite verifica autenticación, registro, modo demo, persistencia de sesión,
+navegación, mascotas, catálogo de servicios, franjas disponibles, solicitudes,
+cancelación y manejo de errores de red. La cobertura se mide sobre el código fuente
+de `src`, excluye únicamente el punto de montaje `main.jsx` y exige como mínimo
+85% en líneas, statements, funciones y ramas. El reporte HTML se genera en
+`frontend/coverage/`, una carpeta local que no se publica en Git.
+
+La última verificación local registrada alcanzó 26 pruebas exitosas, 97,43% en
+líneas y statements, 95,74% en funciones y 88,93% en ramas. Estos valores son una
+evidencia de la versión revisada, no reemplazan la comprobación manual del recorrido
+ni la validación integrada con el backend.
+
 ## Qué permite hacer
 
 - crear una cuenta e iniciar sesión;
