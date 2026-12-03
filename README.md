@@ -37,14 +37,14 @@ Para detener el entorno:
 bash ./deploy/scripts/down-local.sh
 ```
 
-## Pruebas automáticas del frontend
+## Pruebas del frontend
 
-Las pruebas del frontend se ejecutan de forma independiente del backend, usando
-Vitest, Testing Library y un navegador simulado con `jsdom`. Esto permite validar
-los recorridos de la interfaz sin enviar datos reales ni depender de que el túnel
-de producción esté disponible.
+La interfaz se puede revisar sin levantar el backend ni depender del túnel de
+producción, para eso se preparó una batería de pruebas que simula el navegador y
+permite recorrer las pantallas con datos controlados. Así se puede comprobar el
+comportamiento de la aplicación en este equipo antes de publicarla.
 
-Desde la carpeta `frontend` se puede ejecutar:
+Desde la carpeta `frontend` se ejecutan estos comandos.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -53,17 +53,18 @@ pnpm run test:coverage
 pnpm run build
 ```
 
-La suite verifica autenticación, registro, modo demo, persistencia de sesión,
-navegación, mascotas, catálogo de servicios, franjas disponibles, solicitudes,
-cancelación y manejo de errores de red. La cobertura se mide sobre el código fuente
-de `src`, excluye únicamente el punto de montaje `main.jsx` y exige como mínimo
-85% en líneas, statements, funciones y ramas. El reporte HTML se genera en
-`frontend/coverage/`, una carpeta local que no se publica en Git.
+Las pruebas revisan el inicio de sesión, el registro, el modo demo, la sesión
+guardada, la navegación, las mascotas, los servicios, las franjas disponibles, las
+solicitudes, la cancelación y los errores de conexión. También se mide la cobertura
+del código fuente y se exige como mínimo un ochenta y cinco por ciento en las
+líneas, las funciones, las ramas y las instrucciones. El reporte queda en una
+carpeta local y no se publica en Git.
 
-La última verificación local registrada alcanzó 26 pruebas exitosas, 97,43% en
-líneas y statements, 95,74% en funciones y 88,93% en ramas. Estos valores son una
-evidencia de la versión revisada, no reemplazan la comprobación manual del recorrido
-ni la validación integrada con el backend.
+En la última revisión se ejecutaron 26 pruebas y todas terminaron correctamente. La
+cobertura fue de 97,43 por ciento en líneas e instrucciones, 95,74 por ciento en
+funciones y 88,93 por ciento en ramas. Estos datos sirven como evidencia de la
+versión revisada y se deben acompañar con la comprobación manual del recorrido y
+con la validación integrada del backend.
 
 ## Qué permite hacer
 

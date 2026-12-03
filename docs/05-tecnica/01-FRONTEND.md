@@ -221,21 +221,19 @@ La interfaz utiliza tamaños flexibles, separación entre controles, campos con 
 
 ## 18. Pruebas automáticas y cobertura
 
-El frontend utiliza Vitest como ejecutor, `jsdom` como navegador simulado, Testing
-Library para consultar los controles por sus nombres visibles y `user-event` para
-reproducir acciones reales de la persona usuaria. Las pruebas no dependen de una
-base de datos ni de un túnel, porque el módulo `api.js` se sustituye por respuestas
-controladas en las pruebas de componentes y se prueba por separado en su propia
-suite.
+Para revisar la interfaz se utiliza un navegador simulado y se hacen las mismas
+acciones que haría una persona, como escribir en los campos, cambiar de pantalla,
+seleccionar una franja y enviar una solicitud. La prueba no necesita una base de
+datos ni un túnel activo, porque las respuestas del cliente HTTP se controlan durante
+la ejecución.
 
-La suite de componentes se encuentra en `frontend/src/App.test.jsx` y cubre los
-recorridos principales, autenticación, registro, modo demo, sesión guardada,
-navegación, mascotas, catálogo, detalle de servicio, selección de franjas,
-solicitudes, cancelación y estados de error. La suite de `frontend/src/api.test.js`
-comprueba la construcción de headers, respuestas JSON y vacías, errores HTTP,
-respuestas temporales del proxy, fallos de conexión y timeout.
+La prueba de la pantalla principal revisa el inicio de sesión, el registro, el modo
+demo, la sesión guardada, la navegación, las mascotas, los servicios, las franjas,
+las solicitudes, la cancelación y los mensajes de error. También hay una prueba
+separada para revisar las respuestas JSON, los errores HTTP, las respuestas vacías,
+los fallos de conexión y los tiempos de espera.
 
-Los comandos reproducibles son:
+Para repetir la revisión se ejecutan estos comandos.
 
 ```bash
 cd frontend
@@ -245,14 +243,15 @@ pnpm run test:coverage
 pnpm run build
 ```
 
-La cobertura incluye el código fuente de `src`, excluye solamente `main.jsx` por ser
-el bootstrap de React y exige 85% como mínimo en líneas, statements, funciones y
-ramas. La verificación local más reciente obtuvo 26 pruebas exitosas, 97,43% en
-líneas y statements, 95,74% en funciones y 88,93% en ramas.
+La cobertura revisa el código de la interfaz y exige como mínimo un ochenta y cinco
+por ciento en líneas, instrucciones, funciones y ramas. En la última revisión se
+obtuvieron 26 pruebas exitosas, 97,43 por ciento en líneas e instrucciones, 95,74
+por ciento en funciones y 88,93 por ciento en ramas.
 
-Durante esta revisión también se corrigió `api.js` para que un header personalizado
-no elimine el `Content-Type: application/json` predeterminado. Esto mantiene el
-contrato de las peticiones sin impedir que una llamada agregue sus propios headers.
+Durante esta revisión también se ajustó el cliente HTTP, antes un header personalizado
+podía reemplazar el tipo de contenido que se enviaba por defecto. Ahora los dos se
+conservan, de manera que la petición sigue enviando JSON y también puede recibir
+headers adicionales cuando los necesita.
 
 ## 18. Build y entrega con Nginx
 

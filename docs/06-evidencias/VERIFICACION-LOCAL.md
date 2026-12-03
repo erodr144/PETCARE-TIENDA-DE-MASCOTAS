@@ -62,25 +62,26 @@ La construcción independiente del frontend se ejecuta con:
     pnpm install --frozen-lockfile
     pnpm run build
 
-La batería específica del frontend se ejecuta con:
+La parte del frontend también se revisó por separado, así se pudo comprobar la
+interfaz aunque el backend o el túnel no estuvieran disponibles. Para repetir esa
+revisión se ejecutan estos comandos desde la carpeta correspondiente.
 
     cd frontend
     pnpm install --frozen-lockfile
     pnpm test
     pnpm run test:coverage
 
-La configuración de Vitest utiliza `jsdom` para montar los componentes de React,
-Testing Library para interactuar con los controles visibles y mocks del cliente HTTP
-para separar la prueba de la interfaz de la disponibilidad de la API. La suite cubre
+La prueba monta los componentes como si estuvieran en un navegador, simula los clics
+de la persona y controla las respuestas del cliente HTTP. De esta forma se revisan
 el inicio de sesión, el registro, el modo demo, la sesión guardada, la navegación,
-las mascotas, el catálogo de servicios, la disponibilidad, la creación y cancelación
-de solicitudes, los errores del backend y la traducción de errores de red.
+las mascotas, los servicios, la disponibilidad, la creación y cancelación de
+solicitudes, además de los errores de conexión.
 
-El umbral mínimo está fijado en 85% para líneas, statements, funciones y ramas. En
-la ejecución local del 2 de diciembre de 2026 se obtuvieron 26 pruebas exitosas,
-97,43% de líneas y statements, 95,74% de funciones y 88,93% de ramas. El directorio
-`frontend/coverage/` se conserva como artefacto local opcional y está excluido del
-control de versiones para no mezclar reportes generados con el código fuente.
+La cobertura mínima quedó en ochenta y cinco por ciento para líneas, instrucciones,
+funciones y ramas. El 2 de diciembre de 2026 se obtuvieron 26 pruebas exitosas,
+97,43 por ciento en líneas e instrucciones, 95,74 por ciento en funciones y 88,93
+por ciento en ramas. El reporte se genera de manera local y se mantiene fuera del
+control de versiones para no mezclar archivos generados con el código fuente.
 
 La batería del backend se ejecuta dentro de su carpeta con:
 
@@ -142,22 +143,19 @@ Si el frontend no carga, se revisa primero que `petcare-frontend` publique el pu
 mantiene el puerto interno 8080. Si el backend no inicia, se revisa la
 salud de `petcare-db` y las variables de conexión definidas en `.env`.
 
-## 9. Evidencias visuales
+## 9. Evidencia visual opcional
 
-Las capturas que acompañen el informe deben conservar nombres descriptivos y mostrar
-la misma versión del código que se revisó. Se recomienda mantener la siguiente
-secuencia:
+Las capturas son un apoyo para la entrega académica, no hacen parte del
+funcionamiento de la aplicación, tampoco son necesarias para levantar los
+contenedores ni para publicar el servicio. Cuando se anexan al informe muestran la
+misma versión del código que fue revisada y ayudan a relacionar cada pantalla con el
+recorrido funcional.
 
-    01-login.png
-    02-registro-cuenta.png
-    03-mis-mascotas.png
-    04-servicios.png
-    05-detalle-franjas.png
-    06-solicitud-creada.png
-    07-historial-cancelacion.png
-    08-contenedores-activos.png
+Los nombres pueden ser sencillos, por ejemplo login, registro de cuenta, mascotas,
+servicios, detalle de franjas, solicitud creada, historial y contenedores activos.
+Estas imágenes se conservan como evidencia externa del recorrido y no se deben
+confundir con archivos necesarios para el despliegue.
 
-No se deben publicar contraseñas, tokens, correos personales ni datos que permitan
-identificar a una persona. El registro de verificación documenta el procedimiento y
-los criterios de resultado, mientras las capturas sirven como evidencia visual del
-recorrido ejecutado.
+No se incluyen contraseñas, tokens, correos personales ni datos que permitan
+identificar a otra persona. El documento registra la verificación realizada y las
+capturas solamente ayudan a mostrarla de manera visual.
