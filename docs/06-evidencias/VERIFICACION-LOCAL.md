@@ -83,10 +83,16 @@ funciones y ramas. El 2 de diciembre de 2026 se obtuvieron 26 pruebas exitosas,
 por ciento en ramas. El reporte se genera de manera local y se mantiene fuera del
 control de versiones para no mezclar archivos generados con el código fuente.
 
-La batería del backend se ejecuta dentro de su carpeta con:
+La batería del backend se puede ejecutar desde su carpeta con:
 
     cd backend
     ./mvnw -B test
+
+Ese comando necesita que PostgreSQL esté disponible en localhost. Cuando se revisa
+todo el sistema con Compose, la prueba de arranque se ejecuta dentro del contenedor
+del backend y se conecta al servicio de base de datos llamado db. Por eso una prueba
+directa en este equipo puede detenerse en el contexto de Spring aunque las pruebas
+de dominio, servicios y controladores estén correctas.
 
 El flujo de integración continua repite estas dos comprobaciones en GitHub Actions
 para las ramas de trabajo y para `main`.
