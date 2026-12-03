@@ -20,3 +20,6 @@ Las capturas se deben guardar con nombres descriptivos y sin información person
 Antes de agregarlas al repositorio se debe revisar que no aparezcan correos reales, contraseñas, tokens, direcciones IP públicas ni nombres de otras personas.
 
 El archivo [VERIFICACION-LOCAL.md](VERIFICACION-LOCAL.md) registra los comandos, los casos funcionales y los resultados que deben observarse en el entorno local.
+
+El archivo [VERIFICACION-BACKEND.md](VERIFICACION-BACKEND.md) registra únicamente
+las pruebas, el empaquetado y las condiciones de integración del backend.
