@@ -50,20 +50,8 @@ Cada carpeta tiene un propósito diferente, los números indican el orden recome
 | --- | --- |
 | [Archivo editable en Figma](https://www.figma.com/design/xW9hgPnPfyJYfWIxTgceb6/PetCare-%E2%80%94-Wireframes?node-id=0-1&m=dev&t=HgUFuiMyQZgx0eLL-1) | Revisar pantallas, UI Kit, wireframes y conexiones |
 | [Prototipo navegable en Figma](https://www.figma.com/proto/xW9hgPnPfyJYfWIxTgceb6/PetCare-%E2%80%94-Wireframes?node-id=1-104&p=f&t=siaqhkVdQb6ppfpl-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A35&show-proto-sidebar=1) | Recorrer las interacciones del prototipo |
-| [Video de validación](https://youtu.be/6Y-n2TPvpE0) | Revisar el recorrido funcional y la demostración del prototipo |
+| [Video de validación](https://youtu.be/F8AVAQMUhD0) | Revisar el recorrido funcional y la demostración del producto |
 
 El enlace permite revisar las pantallas, los wireframes y las conexiones del flujo.
 
 El archivo editable depende de los permisos configurados en Figma, el prototipo navegable se utiliza para revisar el recorrido de las pantallas.
-
-## Sobre las imágenes
-
-Las imágenes que estén dentro del repositorio sí aparecen en GitHub después de hacer commit y push.
-
-Las imágenes que solo estén en el computador o en el documento Word no aparecen automáticamente.
-
-Por eso cada imagen incluida debe tener una carpeta, un nombre descriptivo y una referencia desde un documento.
-
-No se deben incluir capturas con nombres completos, correos, tokens, contraseñas o datos de otras personas.
-
-Antes de publicar una captura conviene revisar su contenido.

@@ -9,7 +9,7 @@ El recorrido principal es sencillo, crear una cuenta, registrar una mascota, con
 - [Aplicación funcional de PetCare](https://petcare.desarrolloplus.qzz.io/)
 - [Prototipo navegable en Figma](https://www.figma.com/proto/xW9hgPnPfyJYfWIxTgceb6/PetCare-%E2%80%94-Wireframes?node-id=1-104&p=f&t=siaqhkVdQb6ppfpl-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A35&show-proto-sidebar=1)
 - [Archivo editable y UI Kit en Figma](https://www.figma.com/design/xW9hgPnPfyJYfWIxTgceb6/PetCare-%E2%80%94-Wireframes?node-id=0-1&m=dev&t=HgUFuiMyQZgx0eLL-1)
-- [Video de validación del flujo](https://youtu.be/6Y-n2TPvpE0)
+- [Video de validación del flujo](https://youtu.be/F8AVAQMUhD0)
 
 ## Arranque rápido
 
@@ -120,6 +120,7 @@ Ese recorrido es informativo, requiere que el backend responda para cargar servi
 - [Documentación técnica del backend](docs/05-tecnica/02-BACKEND.md)
 - [Guía de funcionamiento](docs/01-general/GUIA-FUNCIONAMIENTO.md)
 - [Entrega consolidada de análisis y diseño](docs/01-general/ENTREGA-CONSOLIDADA.md)
+- [Entrega completa de Actividad 3](docs/01-general/ENTREGA-ACTIVIDAD-3.md)
 - [Historias de usuario](docs/02-requisitos/HISTORIAS-DE-USUARIO.md)
 - [Criterios de aceptación](docs/02-requisitos/CRITERIOS-DE-ACEPTACION.md)
 - [Análisis y diseño del MVP](docs/03-diseno/analisis-y-diseno/analisis-y-diseno.md)
